@@ -70,12 +70,14 @@ Rules:
 
 ## 4. Route each task to a model
 
-| Work | Model | Starting effort |
-|------|-------|-----------------|
-| Search, listing, extraction, classification, fetching, running a command and reporting. High volume, checkable output. Not long agentic loops. | Haiku 5.5 (`haiku`) | default |
-| Everyday coding, multistep tool use, drafting, ordinary research, most persona work | Sonnet 5.5 (`sonnet`) | `medium` for coding and tool use, `low` for content and extraction |
-| Hard coding and debugging, work where Sonnet fell short, verification of work that matters | Opus 5.5 (`opus`) | `medium`, `high` for hard cases |
-| Planning, orchestration, ambiguous judgment, the most demanding long-horizon reasoning | Fable 5.2 (`fable`), the lead session | `high`; lower for routine turns |
+The table names Claude models. On any other model family, read `references/model-map.yaml` and use the model its active provider lists for the same tier (mechanical, everyday, hard, lead).
+
+| Tier | Work | Model | Starting effort |
+|------|------|-------|-----------------|
+| mechanical | Search, listing, extraction, classification, fetching, running a command and reporting. High volume, checkable output. Not long agentic loops. | Haiku 5.5 (`haiku`) | default |
+| everyday | Everyday coding, multistep tool use, drafting, ordinary research, most persona work | Sonnet 5.5 (`sonnet`) | `medium` for coding and tool use, `low` for content and extraction |
+| hard | Hard coding and debugging, work where Sonnet fell short, verification of work that matters | Opus 5.5 (`opus`) | `medium`, `high` for hard cases |
+| lead | Planning, orchestration, ambiguous judgment, the most demanding long-horizon reasoning | Fable 5.2 (`fable`), the lead session | `high`; lower for routine turns |
 
 List prices per million tokens, input / output: Haiku 5.5 $0.10 / $0.50, Sonnet 5.5 $2 / $10, Opus 5.5 $4 / $20, Fable 5.2 $8 / $40.
 
@@ -114,6 +116,7 @@ Switching to: [persona] on [model] with [skills]
 ## References
 
 - `references/prompt-lines.md` — prompt lines to remove from older prompts, and the lines to add when a model stops early, skips verification, or over-delegates. Read when writing or auditing a system prompt or agent file.
+- `references/model-map.yaml` and `references/model-tiers.md` — the tier schema, the model that fills each tier per provider, and how to fill in a provider that is not Claude. Includes an unfilled stub for a hosted DeepSeek deployment. Read when the session runs on other models or the user asks to port the routing.
 - `references/codex-tandem.md` — running GPT-5.6 Sol through Codex alone or under Fable. Read only if the user asks about Codex or Sol.
 
 ## Before you start

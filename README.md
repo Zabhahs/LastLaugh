@@ -52,6 +52,10 @@ For the hook, copy `hooks/require-agent-model.sh` to `<target>/hooks/` and add t
 
 The skill has the full table, effort levels, and when not to orchestrate.
 
+## Other models
+
+The routing is defined by tier (mechanical, everyday, hard, lead), not by vendor. `skills/agent-orchestration/references/model-map.yaml` maps each tier to a model per provider: the Anthropic block is filled in, and there is an unfilled stub for a hosted DeepSeek deployment to copy. `model-tiers.md` beside it explains how to fill one in. It is a stub: nothing loads the map automatically, and no non-Claude mapping has been tested.
+
 ## Notes
 
 - The hook needs `jq`. Without it, launches are allowed.
@@ -65,6 +69,8 @@ The skill has the full table, effort levels, and when not to orchestrate.
 skills/agent-orchestration/
   SKILL.md
   references/prompt-lines.md
+  references/model-map.yaml
+  references/model-tiers.md
   references/codex-tandem.md
 agents/           the seven personas
 hooks/            hooks.json and the model check

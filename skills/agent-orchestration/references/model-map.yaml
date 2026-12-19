@@ -1,0 +1,68 @@
+# Model map: the routing schema, independent of any one vendor.
+#
+# The skill routes work to four tiers. This file says which concrete model
+# fills each tier in a given environment. `anthropic` is filled in and is what
+# SKILL.md describes. Other providers are stubs: replace every TODO, then set
+# `active` to that provider's key.
+#
+# Nothing reads this file automatically. The skill tells the agent to read it
+# when the session is not running on Claude models, and a harness can load it
+# to pick the model for each launch.
+
+active: anthropic
+
+tiers:
+  mechanical:
+    work: Search, listing, extraction, classification, fetching, running a command and reporting.
+    needs: Low cost and speed. Output must be checkable. Not for long agentic loops.
+  everyday:
+    work: Everyday coding, multistep tool use, drafting, ordinary research.
+    needs: Reliable tool calling over many steps.
+  hard:
+    work: Hard coding and debugging, work the everyday tier got wrong, verification of work that matters.
+    needs: The strongest model you would pay for on a single task.
+  lead:
+    work: Planning, orchestration, ambiguous judgment. Runs the main session and launches the others.
+    needs: The most capable model available. May be the same model as `hard`.
+
+# Which tier each persona runs on. In Claude Code this is the `model:` line in
+# each file under agents/; elsewhere, load the persona file as the system
+# prompt and launch it on the model this tier maps to.
+personas:
+  startup-cto: hard
+  finance-lead: hard
+  solo-founder: hard
+  devops-engineer: everyday
+  product-manager: everyday
+  growth-marketer: everyday
+  content-strategist: everyday
+
+providers:
+  anthropic:
+    environment: Claude Code (Agent tool `model` parameter, agent frontmatter `model:`)
+    models:
+      mechanical: { alias: haiku,  id: claude-haiku-5-5,  effort: default }
+      everyday:   { alias: sonnet, id: claude-sonnet-5-5, effort: medium }
+      hard:       { alias: opus,   id: claude-opus-5-5,   effort: medium }
+      lead:       { alias: fable,  id: claude-fable-5-2,  effort: high }
+    effort_control: "`effort` on the launch, or /effort: low | medium | high | xhigh | max"
+    subagents: Agent tool; the bundled hook blocks a launch that names no model
+
+  # STUB. Example target: a hosted DeepSeek 4.1 Flash deployment and its
+  # smaller and larger sibling models. The model ids below are placeholders,
+  # not real ids: take them from your host's model list.
+  deepseek-hosted:
+    environment: TODO  # the agent harness in use, and how it selects a model per call
+    base_url: TODO     # your host's API endpoint
+    models:
+      mechanical: { id: TODO, effort: TODO }  # the smallest, cheapest sibling
+      everyday:   { id: TODO, effort: TODO }  # likely the Flash model itself
+      hard:       { id: TODO, effort: TODO }  # the largest sibling, or Flash with reasoning turned up
+      lead:       { id: TODO, effort: TODO }  # may repeat `hard`
+    effort_control: TODO  # reasoning or thinking setting, if the host exposes one; else "none"
+    subagents: TODO       # how this harness starts a worker on a different model
+    notes:
+      - Fill tiers by measurement, not by name. See model-tiers.md.
+      - If the host offers one model only, map all four tiers to it and vary effort instead.
+      - A variant with refusals removed will not decline risky requests itself, so keep the
+        harness's own confirmation step for destructive or irreversible actions.
