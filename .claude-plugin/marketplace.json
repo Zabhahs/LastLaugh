@@ -1,0 +1,11 @@
+{
+  "name": "lastlaugh",
+  "owner": { "name": "Zabhahs" },
+  "plugins": [
+    {
+      "name": "lastlaugh",
+      "source": "./",
+      "description": "Agent orchestration skill, seven persona subagents, and a model-routing hook."
+    }
+  ]
+}
