@@ -47,17 +47,19 @@ Four shapes cover most work:
 
 ## 3. Pick who does each piece
 
-Personas are subagents with their own judgment and priorities. Launch one with the Agent tool by name; each already sets its model.
+Personas are subagents with their own judgment and priorities. Launch one with the Agent tool by name; each sets its own model.
 
-| Persona | Use for |
-|---------|---------|
-| `startup-cto` | Architecture, stack choice, technical due diligence |
-| `devops-engineer` | CI/CD, infrastructure, monitoring before launch |
-| `product-manager` | Specs, prioritization, success metrics |
-| `growth-marketer` | Launch sequence, channels, funnels on a small budget |
-| `content-strategist` | Topic clusters, editorial plans, content audits |
-| `finance-lead` | Runway, unit economics, pricing, fundraising models |
-| `solo-founder` | Cross-domain trade-offs when one person does everything |
+| Persona | Model | Use for |
+|---------|-------|---------|
+| `startup-cto` | Opus | Architecture, stack choice, technical due diligence |
+| `finance-lead` | Opus | Runway, unit economics, pricing, fundraising models |
+| `solo-founder` | Opus | Cross-domain trade-offs when one person does everything |
+| `devops-engineer` | Sonnet | CI/CD, infrastructure, monitoring before launch |
+| `product-manager` | Sonnet | Specs, prioritization, success metrics |
+| `growth-marketer` | Sonnet | Launch sequence, channels, funnels on a small budget |
+| `content-strategist` | Sonnet | Topic clusters, editorial plans, content audits |
+
+Opus goes to the personas whose mistakes are expensive and hard to check: architecture that is costly to reverse, financial models, and trade-offs across several domains. The rest produce work that is quick to review and redo. To change one, edit `model:` in its file under `agents/`.
 
 Rules:
 
@@ -71,7 +73,7 @@ Rules:
 | Work | Model | Starting effort |
 |------|-------|-----------------|
 | Search, listing, extraction, classification, fetching, running a command and reporting. High volume, checkable output. Not long agentic loops. | Haiku 5.5 (`haiku`) | default |
-| Everyday coding, multistep tool use, drafting, ordinary research, persona work | Sonnet 5.5 (`sonnet`) | `medium` for coding and tool use, `low` for content and extraction |
+| Everyday coding, multistep tool use, drafting, ordinary research, most persona work | Sonnet 5.5 (`sonnet`) | `medium` for coding and tool use, `low` for content and extraction |
 | Hard coding and debugging, work where Sonnet fell short, verification of work that matters | Opus 5.5 (`opus`) | `medium`, `high` for hard cases |
 | Planning, orchestration, ambiguous judgment, the most demanding long-horizon reasoning | Fable 5.2 (`fable`), the lead session | `high`; lower for routine turns |
 

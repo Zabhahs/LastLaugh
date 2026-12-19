@@ -3,7 +3,7 @@
 Agent orchestration for Claude Code, in one package:
 
 - **One skill**, `agent-orchestration`: decides whether work should be split at all, plans it in phases, picks a persona per phase, routes each task to the cheapest model that does it well, and covers briefing, verification and handoff.
-- **Seven persona subagents**: `startup-cto`, `devops-engineer`, `product-manager`, `growth-marketer`, `content-strategist`, `finance-lead`, `solo-founder`. Each runs on Sonnet.
+- **Seven persona subagents**: `startup-cto`, `finance-lead` and `solo-founder` on Opus, where mistakes are expensive and hard to check; `devops-engineer`, `product-manager`, `growth-marketer` and `content-strategist` on Sonnet.
 - **One hook** that blocks any subagent launch that names no model, so a subagent never silently inherits the lead session's model.
 
 ## Install as a plugin
@@ -46,8 +46,8 @@ For the hook, copy `hooks/require-agent-model.sh` to `<target>/hooks/` and add t
 | Work | Model |
 |------|-------|
 | Mechanical, checkable: search, extraction, fetching, running a command | Haiku |
-| Everyday coding, drafting, research, personas | Sonnet |
-| Hard coding, verification of work that matters | Opus |
+| Everyday coding, drafting, research, most personas | Sonnet |
+| Hard coding, verification of work that matters, high-stakes personas | Opus |
 | Planning, orchestration, ambiguous judgment | Fable, as the lead session |
 
 The skill has the full table, effort levels, and when not to orchestrate.

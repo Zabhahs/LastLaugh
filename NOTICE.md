@@ -7,7 +7,7 @@ The seven persona files in `agents/` and the phase, pattern and handoff structur
 [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills)
 (`agents/personas/` and `orchestration/ORCHESTRATION.md`, commit `40b19f35`), used under the MIT License below.
 
-Changes to the personas: `name` set to the file's slug, `emoji` and `vibe` fields removed, `model: sonnet`
+Changes to the personas: `name` set to the file's slug, `emoji` and `vibe` fields removed, a `model`
 added, and cross-references to agents not included here removed from the descriptions.
 
 MIT License
