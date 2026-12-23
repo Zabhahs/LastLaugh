@@ -15,6 +15,24 @@ Agent orchestration for Claude Code, in one package:
 
 The skill is then `lastlaugh:agent-orchestration`, and the personas are available to the Agent tool.
 
+## Addons
+
+Addons are separate plugins in the same marketplace. Each runs on its own and uses `agent-orchestration` for model routing when the core plugin is installed too.
+
+### UX/UI
+
+```
+/plugin install lastlaugh-ux-ui@lastlaugh
+```
+
+One skill, `lastlaugh-ux-ui:ux-ui`, for designing, building, redesigning, reviewing and finishing web UI. It is synthesized from [Hallmark](https://github.com/Nutlope/hallmark) and [anti-ui-slop](https://github.com/uizze/uizze/tree/main/skills/anti-ui-slop):
+
+- a mode table that says which source leads (changes to an existing screen reuse the project's own system; new pages and named redesigns follow Hallmark);
+- a ten-item floor of bans, a short design contract, the states every screen and control needs, and a finish gate that ends in a critique by a fresh subagent;
+- routing for multi-screen work on the `agent-orchestration` tiers.
+
+Both upstream packages are bundled unmodified under `addons/ux-ui/skills/ux-ui/`, with their linters (`hallmark/scripts/sloplint.mjs`, `anti-ui-slop/scripts/count-finish.mjs`). The linters need Node 18 or later; Hallmark's screenshot checks also need `puppeteer-core` and Chrome. To install by copying, copy `addons/ux-ui/skills/ux-ui` into `<target>/skills/`.
+
 ## Install by copying
 
 Into a project (`.claude/`) or your user folder (`~/.claude/`):
@@ -74,6 +92,11 @@ skills/agent-orchestration/
   references/codex-tandem.md
 agents/           the seven personas
 hooks/            hooks.json and the model check
+addons/ux-ui/     the UX/UI addon plugin
+  .claude-plugin/plugin.json
+  skills/ux-ui/SKILL.md
+  skills/ux-ui/hallmark/       Hallmark, unmodified (MIT)
+  skills/ux-ui/anti-ui-slop/   anti-ui-slop, unmodified (Apache-2.0)
 LICENSE           MIT license for this repository
 NOTICE.md         attribution and license for adapted material
 ```
@@ -83,3 +106,5 @@ NOTICE.md         attribution and license for adapted material
 MIT. See `LICENSE`.
 
 The personas and the phase structure are adapted from [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills), also MIT. Its copyright notice and license text are kept in `NOTICE.md`, as that license requires.
+
+The UX/UI addon bundles two third-party packages under their own licenses, not this repository's: Hallmark (MIT) and anti-ui-slop (Apache-2.0, with its own third-party notices). Each folder keeps its license and notice files; `NOTICE.md` lists them.

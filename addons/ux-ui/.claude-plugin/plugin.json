@@ -1,0 +1,17 @@
+{
+  "name": "lastlaugh-ux-ui",
+  "version": "1.0.0",
+  "description": "UX/UI addon for LastLaugh: one skill for designing, building, reviewing and finishing web UI, synthesized from Hallmark and anti-ui-slop, with both packages and their linters bundled and model routing that follows agent-orchestration.",
+  "author": {
+    "name": "Zabhahs"
+  },
+  "repository": "https://github.com/Zabhahs/LastLaugh",
+  "keywords": [
+    "ux",
+    "ui",
+    "design",
+    "frontend",
+    "design-review"
+  ],
+  "license": "MIT AND Apache-2.0"
+}
