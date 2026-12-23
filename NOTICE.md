@@ -2,6 +2,11 @@
 
 This repository is licensed under the MIT License in `LICENSE`. The notice below covers the parts adapted from another project.
 
+`skills/seo/SKILL.md` is written for this repository. Its method draws on
+[SEO-GEO-AEO-Skill](https://github.com/SNLabat/SEO-GEO-AEO-Skill) (no licence stated) and
+[claude-seo](https://github.com/AgriciDaniel/claude-seo) (MIT). No file from either project is included
+here; `skills/seo/fetch-upstream.sh` downloads claude-seo, with its own licence, onto the user's machine.
+
 The seven persona files in `agents/` and the phase, pattern and handoff structure in
 `skills/agent-orchestration/SKILL.md` are adapted from
 [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills)

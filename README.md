@@ -41,6 +41,22 @@ For the hook, copy `hooks/require-agent-model.sh` to `<target>/hooks/` and add t
 }
 ```
 
+## Addon: `seo`
+
+An optional second skill that runs under `agent-orchestration`: SEO, GEO (AI search) and AEO (answer engines) audits, plans and fixes for a website, with each piece of a full audit routed to a model tier. It installs with the plugin as `lastlaugh:seo`, or copy it:
+
+```
+cp -r skills/seo  <target>/skills/
+```
+
+It works as it is for fetch-and-read audits. Its deeper playbooks and scripts come from [claude-seo](https://github.com/AgriciDaniel/claude-seo) (MIT), which is not included here. Fetch it once, pinned to a known commit, into the skill's folder:
+
+```
+bash <target>/skills/seo/fetch-upstream.sh
+```
+
+That script downloads third-party code, so read it first. The scripts need Python 3.11 to 3.14. The addon is new and has been used on one site.
+
 ## Model routing in brief
 
 | Work | Model |
@@ -72,6 +88,7 @@ skills/agent-orchestration/
   references/model-map.yaml
   references/model-tiers.md
   references/codex-tandem.md
+skills/seo/       the seo addon: SKILL.md and fetch-upstream.sh
 agents/           the seven personas
 hooks/            hooks.json and the model check
 LICENSE           MIT license for this repository
@@ -83,3 +100,5 @@ NOTICE.md         attribution and license for adapted material
 MIT. See `LICENSE`.
 
 The personas and the phase structure are adapted from [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills), also MIT. Its copyright notice and license text are kept in `NOTICE.md`, as that license requires.
+
+The `seo` addon is synthesized from [SEO-GEO-AEO-Skill](https://github.com/SNLabat/SEO-GEO-AEO-Skill) and [claude-seo](https://github.com/AgriciDaniel/claude-seo). Neither project's files are included in this repository.
