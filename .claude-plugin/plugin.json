@@ -1,7 +1,7 @@
 {
   "name": "lastlaugh",
-  "version": "1.1.0",
-  "description": "Agent orchestration for Claude Code: one skill for planning phased work and routing each task to the cheapest capable model, seven persona subagents, and a hook that makes every subagent launch name its model. Optional addon: an SEO, GEO and AEO skill routed by the same tiers.",
+  "version": "1.2.0",
+  "description": "Agent orchestration for Claude Code: one skill for planning phased work and routing each task to the cheapest capable model, seven persona subagents, and a hook that makes every subagent launch name its model. Optional addons routed by the same tiers: an SEO, GEO and AEO skill, and a UX/UI skill.",
   "author": {
     "name": "Zabhahs"
   },
@@ -11,7 +11,8 @@
     "subagents",
     "personas",
     "model-routing",
-    "seo"
+    "seo",
+    "ux-ui"
   ],
   "license": "MIT"
 }

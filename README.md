@@ -57,6 +57,22 @@ bash <target>/skills/seo/fetch-upstream.sh
 
 That script downloads third-party code, so read it first. The scripts need Python 3.11 to 3.14. The addon is new and has been used on one site.
 
+## Addon: `ux-ui`
+
+An optional skill for designing, building, redesigning, reviewing and finishing web UI: a mode table, a ten-item floor of bans, a short design contract, the states every screen and control needs, and a finish gate that ends in a critique by a fresh subagent. Multi-screen work is routed on the `agent-orchestration` tiers. It installs with the plugin as `lastlaugh:ux-ui`, or copy it:
+
+```
+cp -r skills/ux-ui  <target>/skills/
+```
+
+It works as it is: the rules and the finish counts are in the skill. Its linters, themes and deeper playbooks come from [Hallmark](https://github.com/Nutlope/hallmark) (MIT) and [anti-ui-slop](https://github.com/uizze/uizze/tree/main/skills/anti-ui-slop) (Apache-2.0), which are not included here. Fetch both once, pinned to known commits, into the skill's folder:
+
+```
+bash <target>/skills/ux-ui/fetch-upstream.sh
+```
+
+That script downloads third-party code, so read it first. The linters need Node 18 or later; Hallmark's screenshot checks also need `puppeteer-core` and Chrome. The addon is new and has been used on one project.
+
 ## Model routing in brief
 
 | Work | Model |
@@ -89,6 +105,7 @@ skills/agent-orchestration/
   references/model-tiers.md
   references/codex-tandem.md
 skills/seo/       the seo addon: SKILL.md and fetch-upstream.sh
+skills/ux-ui/     the ux-ui addon: SKILL.md and fetch-upstream.sh
 agents/           the seven personas
 hooks/            hooks.json and the model check
 LICENSE           MIT license for this repository
@@ -102,3 +119,5 @@ MIT. See `LICENSE`.
 The personas and the phase structure are adapted from [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills), also MIT. Its copyright notice and license text are kept in `NOTICE.md`, as that license requires.
 
 The `seo` addon is synthesized from [SEO-GEO-AEO-Skill](https://github.com/SNLabat/SEO-GEO-AEO-Skill) and [claude-seo](https://github.com/AgriciDaniel/claude-seo). Neither project's files are included in this repository.
+
+The `ux-ui` addon is synthesized from [Hallmark](https://github.com/Nutlope/hallmark) and [anti-ui-slop](https://github.com/uizze/uizze/tree/main/skills/anti-ui-slop). Neither project's files are included in this repository either.

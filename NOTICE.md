@@ -7,6 +7,12 @@ This repository is licensed under the MIT License in `LICENSE`. The notice below
 [claude-seo](https://github.com/AgriciDaniel/claude-seo) (MIT). No file from either project is included
 here; `skills/seo/fetch-upstream.sh` downloads claude-seo, with its own licence, onto the user's machine.
 
+`skills/ux-ui/SKILL.md` is written for this repository. Its method draws on
+[Hallmark](https://github.com/Nutlope/hallmark) (MIT) and
+[anti-ui-slop](https://github.com/uizze/uizze/tree/main/skills/anti-ui-slop) (Apache-2.0, itself adapted from
+Impeccable by Paul Bakaus). No file from either project is included here; `skills/ux-ui/fetch-upstream.sh`
+downloads both, each with its own licence and notice files, onto the user's machine.
+
 The seven persona files in `agents/` and the phase, pattern and handoff structure in
 `skills/agent-orchestration/SKILL.md` are adapted from
 [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills)
