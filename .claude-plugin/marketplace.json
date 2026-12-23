@@ -6,11 +6,6 @@
       "name": "lastlaugh",
       "source": "./",
       "description": "Agent orchestration skill, seven persona subagents, and a model-routing hook."
-    },
-    {
-      "name": "lastlaugh-ux-ui",
-      "source": "./addons/ux-ui",
-      "description": "Addon: a UX/UI skill synthesized from Hallmark and anti-ui-slop, with both packages and their linters bundled."
     }
   ]
 }
