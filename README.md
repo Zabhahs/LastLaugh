@@ -3,7 +3,7 @@
 Agent orchestration for Claude Code, in one package:
 
 - **One skill**, `agent-orchestration`: decides whether work should be split at all, plans it in phases, picks a persona per phase, routes each task to the cheapest model that does it well, and covers briefing, verification and handoff.
-- **Seven persona subagents**: `startup-cto`, `finance-lead` and `solo-founder` on Opus, where mistakes are expensive and hard to check; `devops-engineer`, `product-manager`, `growth-marketer` and `content-strategist` on Sonnet.
+- **Seven persona subagents**: `startup-cto`, `finance-lead` and `solo-founder` on Opus, where mistakes are expensive and hard to check; `devops-engineer`, `product-manager`, `growth-marketer` and `content-strategist` on Sonnet. The `hardware-product` addon adds four more: `industrial-designer` and `cad-engineer` on Opus, `mechanical-engineer` and `electronics-engineer` on Sonnet.
 - **One hook** that blocks any subagent launch that names no model, so a subagent never silently inherits the lead session's model.
 
 ## Install as a plugin
@@ -73,6 +73,23 @@ bash <target>/skills/ux-ui/fetch-upstream.sh
 
 That script downloads third-party code, so read it first. The linters need Node 18 or later; Hallmark's screenshot checks also need `puppeteer-core` and Chrome. The addon is new and has been used on one project.
 
+## Addon: `hardware-product`
+
+An optional skill for taking a physical product from a PRD to a concept design package: architecture, engineering calculations, industrial design, electronics, risk analysis, parametric CAD, parts list and spec. It routes each domain to one of four added personas, a set of third-party engineering skills and a model tier. It installs with the plugin as `lastlaugh:hardware-product`, or copy it:
+
+```
+cp -r skills/hardware-product  <target>/skills/
+cp agents/{mechanical-engineer,industrial-designer,cad-engineer,electronics-engineer}.md  <target>/agents/
+```
+
+The routing and phases are in the skill. The engineering skills it routes to are not included here: [mechanical-engineering-skills](https://github.com/BaratiLab/mechanical-engineering-skills) (MIT, 33 skills), the `commercial-industrial-designer` skill from [domain-experts](https://github.com/wonsukchoi/domain-experts), and the Evaporion [mech-engineer](https://evaporion.com/research/mech-engineer-skill/) skill. Fetch all three once, whole and pinned, into the skill's folder:
+
+```
+bash <target>/skills/hardware-product/fetch-upstream.sh
+```
+
+That script downloads third-party code, so read it first. The originals are used unmodified, so nothing they do is removed; `references/upstream-map.md` lists every one with its use, persona and tier. Two further skills listed on mcpmarket.com are not fetched, because that site refuses automated downloads. The CAD route needs Python with `build123d`; each fetched skill states its own needs. The addon is new and has been used on one project. Its output is concept-stage and replaces no bench test or licensed engineer.
+
 ## Model routing in brief
 
 | Work | Model |
@@ -106,7 +123,8 @@ skills/agent-orchestration/
   references/codex-tandem.md
 skills/seo/       the seo addon: SKILL.md and fetch-upstream.sh
 skills/ux-ui/     the ux-ui addon: SKILL.md and fetch-upstream.sh
-agents/           the seven personas
+skills/hardware-product/  the hardware addon: SKILL.md, references/upstream-map.md, fetch-upstream.sh
+agents/           the seven personas, plus four for the hardware addon
 hooks/            hooks.json and the model check
 LICENSE           MIT license for this repository
 NOTICE.md         attribution and license for adapted material
@@ -121,3 +139,5 @@ The personas and the phase structure are adapted from [alirezarezvani/claude-ski
 The `seo` addon is synthesized from [SEO-GEO-AEO-Skill](https://github.com/SNLabat/SEO-GEO-AEO-Skill) and [claude-seo](https://github.com/AgriciDaniel/claude-seo). Neither project's files are included in this repository.
 
 The `ux-ui` addon is synthesized from [Hallmark](https://github.com/Nutlope/hallmark) and [anti-ui-slop](https://github.com/uizze/uizze/tree/main/skills/anti-ui-slop). Neither project's files are included in this repository either.
+
+The `hardware-product` addon routes to [mechanical-engineering-skills](https://github.com/BaratiLab/mechanical-engineering-skills), [domain-experts](https://github.com/wonsukchoi/domain-experts) and the Evaporion mech-engineer skill. None of their files is included in this repository.
