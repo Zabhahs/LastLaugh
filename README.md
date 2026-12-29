@@ -90,6 +90,16 @@ bash <target>/skills/hardware-product/fetch-upstream.sh
 
 The Evaporion `mech-engineer` skill is bundled unmodified at `skills/mech-engineer/` and installs as `lastlaugh:mech-engineer`; see `NOTICE.md` for its terms. The script downloads the other third-party code, so read it first. The originals are used unmodified, so nothing they do is removed; `references/upstream-map.md` lists every one with its use, persona and tier. Two further skills listed on mcpmarket.com are not fetched, because that site refuses automated downloads. The CAD route needs Python with `build123d`; each fetched skill states its own needs. The addon has been used on one project across three revisions; `references/mech-practice.md` holds the mechanical engineering method that came out of it (dispatching engineering questions, 3D-native layout, independently derived checks, an audit the builder does not write, clean-sheet part counts). Its output is concept-stage and replaces no bench test or licensed engineer.
 
+## Addon: `patent-attorney`
+
+An optional persona skill for patent work: prosecution, claim drafting, patentability and prior-art review, freedom-to-operate, validity, portfolio strategy, licensing and IP due diligence. It is the `patent-attorney` skill from [awesome-skills](https://github.com/theneoai/awesome-skills) by neo.ai, bundled whole and unmodified at `skills/patent-attorney/`, so it does everything the original does. It installs with the plugin as `lastlaugh:patent-attorney`, or copy it:
+
+```
+cp -r skills/patent-attorney  <target>/skills/
+```
+
+To confirm the copy matches the original, run `sha256sum -c SHA256SUMS` in its folder. It was used once, with `agent-orchestration`, to draft and review three US provisional applications. What it writes is a draft and no substitute for a registered patent attorney or agent. See `NOTICE.md` for its licence and attribution.
+
 ## Model routing in brief
 
 | Work | Model |
@@ -124,6 +134,7 @@ skills/agent-orchestration/
 skills/seo/       the seo addon: SKILL.md and fetch-upstream.sh
 skills/ux-ui/     the ux-ui addon: SKILL.md and fetch-upstream.sh
 skills/hardware-product/  the hardware addon: SKILL.md, references/upstream-map.md, fetch-upstream.sh
+skills/patent-attorney/  the patent-attorney skill from awesome-skills, unmodified, plus SHA256SUMS
 agents/           the seven personas, plus five for the hardware addon
 hooks/            hooks.json and the model check
 LICENSE           MIT license for this repository
@@ -141,3 +152,5 @@ The `seo` addon is synthesized from [SEO-GEO-AEO-Skill](https://github.com/SNLab
 The `ux-ui` addon is synthesized from [Hallmark](https://github.com/Nutlope/hallmark) and [anti-ui-slop](https://github.com/uizze/uizze/tree/main/skills/anti-ui-slop). Neither project's files are included in this repository either.
 
 The `hardware-product` addon routes to [mechanical-engineering-skills](https://github.com/BaratiLab/mechanical-engineering-skills), [domain-experts](https://github.com/wonsukchoi/domain-experts) and the Evaporion mech-engineer skill. None of their files is included in this repository.
+
+The `patent-attorney` skill is from [awesome-skills](https://github.com/theneoai/awesome-skills) by neo.ai and is included unmodified under that project's licence; see `NOTICE.md`.
