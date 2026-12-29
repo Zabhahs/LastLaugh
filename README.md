@@ -3,7 +3,7 @@
 Agent orchestration for Claude Code, in one package:
 
 - **One skill**, `agent-orchestration`: decides whether work should be split at all, plans it in phases, picks a persona per phase, routes each task to the cheapest model that does it well, and covers briefing, verification and handoff.
-- **Seven persona subagents**: `startup-cto`, `finance-lead` and `solo-founder` on Opus, where mistakes are expensive and hard to check; `devops-engineer`, `product-manager`, `growth-marketer` and `content-strategist` on Sonnet. The `hardware-product` addon adds five more: `industrial-designer`, `cad-engineer` and `design-auditor` on Opus, `mechanical-engineer` and `electronics-engineer` on Sonnet.
+- **Seven persona subagents**: `startup-cto`, `finance-lead` and `solo-founder` on Opus, where mistakes are expensive and hard to check; `devops-engineer`, `product-manager`, `growth-marketer` and `content-strategist` on Sonnet. The `hardware-product` addon adds five more: `industrial-designer`, `cad-engineer` and `design-auditor` on Opus, `mechanical-engineer` and `electronics-engineer` on Sonnet. The `patent-work` addon adds two on Opus: `patent-attorney` and `patent-examiner`.
 - **One hook** that blocks any subagent launch that names no model, so a subagent never silently inherits the lead session's model.
 
 ## Install as a plugin
@@ -90,15 +90,18 @@ bash <target>/skills/hardware-product/fetch-upstream.sh
 
 The Evaporion `mech-engineer` skill is bundled unmodified at `skills/mech-engineer/` and installs as `lastlaugh:mech-engineer`; see `NOTICE.md` for its terms. The script downloads the other third-party code, so read it first. The originals are used unmodified, so nothing they do is removed; `references/upstream-map.md` lists every one with its use, persona and tier. Two further skills listed on mcpmarket.com are not fetched, because that site refuses automated downloads. The CAD route needs Python with `build123d`; each fetched skill states its own needs. The addon has been used on one project across three revisions; `references/mech-practice.md` holds the mechanical engineering method that came out of it (dispatching engineering questions, 3D-native layout, independently derived checks, an audit the builder does not write, clean-sheet part counts). Its output is concept-stage and replaces no bench test or licensed engineer.
 
-## Addon: `patent-attorney`
+## Addon: `patent-work`
 
-An optional persona skill for patent work: prosecution, claim drafting, patentability and prior-art review, freedom-to-operate, validity, portfolio strategy, licensing and IP due diligence. It is the `patent-attorney` skill from [awesome-skills](https://github.com/theneoai/awesome-skills) by neo.ai, bundled whole and unmodified at `skills/patent-attorney/`, so it does everything the original does. It installs with the plugin as `lastlaugh:patent-attorney`, or copy it:
+An optional skill for patent work under `agent-orchestration`: invention capture, patentability and prior art, claims and specification, independent examination, office-action responses, freedom-to-operate and portfolio review. It routes each piece to one of two added personas (`patent-attorney` drafts, `patent-examiner` checks a draft it did not write; both on Opus) or to a plain agent, with a model tier and the files of the bundled `patent-attorney` skill, and lists the checks a draft must pass before it is handed over. It installs with the plugin as `lastlaugh:patent-work`, or copy it:
 
 ```
-cp -r skills/patent-attorney  <target>/skills/
+cp -r skills/patent-work skills/patent-attorney  <target>/skills/
+cp agents/{patent-attorney,patent-examiner}.md   <target>/agents/
 ```
 
-To confirm the copy matches the original, run `sha256sum -c SHA256SUMS` in its folder. It was used once, with `agent-orchestration`, to draft and review three US provisional applications. What it writes is a draft and no substitute for a registered patent attorney or agent. See `NOTICE.md` for its licence and attribution.
+The legal method is the `patent-attorney` skill from [awesome-skills](https://github.com/theneoai/awesome-skills) by neo.ai, bundled whole and unmodified at `skills/patent-attorney/` (it installs as `lastlaugh:patent-attorney`), so it does everything the original does and still works by itself. Run `sha256sum -c SHA256SUMS` in its folder to confirm the copy matches the original. Its `SKILL.md` links eight reference files under names that do not exist upstream either; `skills/patent-work/references/skill-map.md` gives the real file for each.
+
+The addon has been used on one project: three US provisional applications drafted, examined and packaged in one session. Its output is a draft and no substitute for a registered patent attorney or agent. See `NOTICE.md` for the skill's licence and attribution.
 
 ## Model routing in brief
 
@@ -134,8 +137,9 @@ skills/agent-orchestration/
 skills/seo/       the seo addon: SKILL.md and fetch-upstream.sh
 skills/ux-ui/     the ux-ui addon: SKILL.md and fetch-upstream.sh
 skills/hardware-product/  the hardware addon: SKILL.md, references/upstream-map.md, fetch-upstream.sh
+skills/patent-work/       the patent addon: SKILL.md and references/skill-map.md
 skills/patent-attorney/  the patent-attorney skill from awesome-skills, unmodified, plus SHA256SUMS
-agents/           the seven personas, plus five for the hardware addon
+agents/           the seven personas, plus five for the hardware addon and two for the patent addon
 hooks/            hooks.json and the model check
 LICENSE           MIT license for this repository
 NOTICE.md         attribution and license for adapted material

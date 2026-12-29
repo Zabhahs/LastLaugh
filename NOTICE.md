@@ -34,6 +34,10 @@ added is `skills/patent-attorney/SHA256SUMS`, the per-file checksums. Based on A
 (lucas_hsueh@hotmail.com). It is used under that project's licence, "MIT License with Attribution Requirement", copied in
 full at the end of this file and published at https://github.com/theneoai/awesome-skills/blob/main/LICENSE.
 
+`skills/patent-work/SKILL.md`, its `references/skill-map.md` and the two persona files it adds (`agents/patent-attorney.md`,
+`agents/patent-examiner.md`) are written for this repository. They route to the `patent-attorney` skill above and copy none
+of its text; the short descriptions in `skill-map.md` are this repository's own summaries.
+
 The seven original persona files in `agents/` and the phase, pattern and handoff structure in
 `skills/agent-orchestration/SKILL.md` are adapted from
 [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills)
