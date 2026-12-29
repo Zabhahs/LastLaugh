@@ -36,6 +36,11 @@ personas:
   product-manager: everyday
   growth-marketer: everyday
   content-strategist: everyday
+  # added by the hardware-product addon
+  industrial-designer: hard
+  cad-engineer: hard
+  mechanical-engineer: everyday
+  electronics-engineer: everyday
 
 providers:
   anthropic:
