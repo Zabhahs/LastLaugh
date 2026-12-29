@@ -57,7 +57,7 @@ From the second revision on, replace phase 5 with a model laid out in 3D from th
 
 ## Fetching the third-party skills
 
-None of them is included here. `fetch-upstream.sh` beside this file fetches each one whole and unmodified, pinned to the version this addon was written against, into `upstream/`: the BaratiLab repository (all 33 skills with their scripts, references, tests and examples), the domain-experts repository, and the Evaporion skill (checked against a recorded checksum). Because the originals are used as written, this addon removes nothing they do; it adds routing.
+The Evaporion `mech-engineer` skill is bundled whole and unmodified at `skills/mech-engineer/` (SKILL.md and five references; `SHA256SUMS` beside them, and the archive it came from matches the checksum recorded in `fetch-upstream.sh`), so it installs with the plugin as `lastlaugh:mech-engineer`. The others are not included: `fetch-upstream.sh` beside this file fetches each one whole and unmodified, pinned to the version this addon was written against, into `upstream/`: the BaratiLab repository (all 33 skills with their scripts, references, tests and examples) and the domain-experts repository. Because the originals are used as written, this addon removes nothing they do; it adds routing.
 
 Read the script first: it downloads third-party code, and skills run with the agent's permissions, so read a skill before following it.
 

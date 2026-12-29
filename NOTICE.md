@@ -16,9 +16,15 @@ downloads both, each with its own licence and notice files, onto the user's mach
 `skills/hardware-product/SKILL.md`, its `references/upstream-map.md` and the four persona files it adds
 (`agents/mechanical-engineer.md`, `industrial-designer.md`, `cad-engineer.md`, `electronics-engineer.md`) are written
 for this repository. They route to [mechanical-engineering-skills](https://github.com/BaratiLab/mechanical-engineering-skills)
-(MIT), the `commercial-industrial-designer` skill in [domain-experts](https://github.com/wonsukchoi/domain-experts) and the
-Evaporion [mech-engineer](https://evaporion.com/research/mech-engineer-skill/) skill. No file from any of them is included
-here; `skills/hardware-product/fetch-upstream.sh` downloads them, each with its own licence, onto the user's machine. The
+(MIT), the `commercial-industrial-designer` skill in [domain-experts](https://github.com/wonsukchoi/domain-experts) (MIT) and the
+Evaporion [mech-engineer](https://evaporion.com/research/mech-engineer-skill/) skill. No file from the first two is included
+here; `skills/hardware-product/fetch-upstream.sh` downloads them, each with its own licence, onto the user's machine.
+
+`skills/mech-engineer/` is the Evaporion mech-engineer skill, copyright Evaporion Technologies, Inc., included whole and
+unmodified (archive sha256 `8e29e31db48f320dd86ac74589a98a12f7485daa67f2efa663447960cb520be2`; per-file checksums in
+`skills/mech-engineer/SHA256SUMS`, the one file added). Its publisher describes it as an open source engineering tool and
+offers it for download at the address above; the archive states no licence text, so it is NOT covered by this repository's
+MIT licence and remains its publisher's work. It will be removed on the publisher's request. The
 short skill descriptions in `upstream-map.md` are this repository's own summaries.
 
 The seven original persona files in `agents/` and the phase, pattern and handoff structure in

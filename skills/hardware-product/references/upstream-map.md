@@ -69,7 +69,7 @@ The repository holds many other role skills. Only this one is routed here; the r
 
 ## Evaporion mech-engineer
 
-At `upstream/mech-engineer/` (SKILL.md plus five references). It works in OpenSCAD with BOSL2 and needs the `openscad` command, and FreeCAD's Python for STEP export.
+Bundled in this repository at `skills/mech-engineer/` (SKILL.md plus five references, unmodified). It works in OpenSCAD with BOSL2 and needs the `openscad` command, and FreeCAD's Python for STEP export.
 
 | Part of the skill | Use it for | Persona | Tier |
 |---|---|---|---|

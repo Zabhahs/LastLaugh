@@ -22,14 +22,13 @@ fetch_repo() { # name url commit
 fetch_repo mechanical-engineering-skills https://github.com/BaratiLab/mechanical-engineering-skills.git "$BARATI_COMMIT"
 fetch_repo domain-experts https://github.com/wonsukchoi/domain-experts.git "$DOMAIN_COMMIT"
 
-if [ -e "$dest/mech-engineer" ]; then echo "already present: $dest/mech-engineer"; else
-  curl -fsSL -o "$tmp/mech-engineer.skill" https://evaporion.com/research/mech-engineer-skill/mech-engineer.skill
+# The Evaporion mech-engineer skill is bundled at skills/mech-engineer/. This only checks that the bundled copy
+# still matches the published archive; it installs nothing.
+if curl -fsSL -o "$tmp/mech-engineer.skill" https://evaporion.com/research/mech-engineer-skill/mech-engineer.skill; then
   got=$(sha256sum "$tmp/mech-engineer.skill" | cut -d' ' -f1)
   if [ "$got" != "$EVAP_SHA256" ]; then
-    echo "mech-engineer.skill has changed upstream (sha256 $got). Not installed: read the new version, then update EVAP_SHA256." >&2
-  else
-    unzip -q "$tmp/mech-engineer.skill" -d "$dest"; echo "mech-engineer -> $dest/mech-engineer"
-  fi
+    echo "mech-engineer.skill has changed upstream (sha256 $got). The bundled copy is the earlier version: read the new one before updating." >&2
+  else echo "mech-engineer: bundled copy matches the published archive"; fi
 fi
 echo "Not fetched (mcpmarket.com refuses automated downloads): Product Engineer Agent, Parametric CAD & Mechanical Design. See SKILL.md."
 echo "Python needs per skill are in each skill's own files; the CAD route in this addon needs: python3 -m pip install build123d"

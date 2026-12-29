@@ -7,7 +7,7 @@ How the lead and the personas use the mechanical skills on a physical product. W
 When the owner asks an engineering question (can this part go, which material, why is there a delay, is a spring better than a motor), the lead dispatches it. The lead's own answer is a guess with authority attached, and on first use it was wrong in both directions.
 
 - Route to the persona and skills in the `SKILL.md` domain table. Quote the owner's question verbatim in the brief.
-- The agent reads the skill files named in the brief before it works, does all arithmetic in scripts kept beside the report, and opens every component fact it cites.
+- The agent reads the skill files named in the brief before it works (for mechanism, structure, thermal and DFM questions: `skills/mech-engineer/SKILL.md` and the reference that fits, usually `references/dfm-and-structural.md`), does all arithmetic in scripts kept beside the report, and opens every component fact it cites.
 - The lead reports the result and labels anything not studied as unstudied.
 - Follow-up questions go to the running agent, not to a new answer from the lead.
 
