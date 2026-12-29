@@ -5,7 +5,7 @@
     {
       "name": "lastlaugh",
       "source": "./",
-      "description": "Agent orchestration skill, seven persona subagents, and a model-routing hook."
+      "description": "Agent orchestration skill, seven persona subagents, four Haiku utility agents, and a model-routing hook."
     }
   ]
 }

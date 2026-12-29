@@ -1,7 +1,7 @@
 {
   "name": "lastlaugh",
-  "version": "1.5.0",
-  "description": "Agent orchestration for Claude Code: one skill for planning phased work and routing each task to the cheapest capable model, seven persona subagents, and a hook that makes every subagent launch name its model. Optional addons routed by the same tiers: an SEO, GEO and AEO skill, a UX/UI skill, and a hardware-product skill with five engineering personas and the bundled mech-engineer skill, and a patent-work skill with two personas that routes to the bundled patent-attorney skill.",
+  "version": "1.6.0",
+  "description": "Agent orchestration for Claude Code: one skill for planning phased work and routing each task to the cheapest capable model, seven persona subagents, four Haiku utility agents for web research, file lookups, command runs and rule-based edits, and a hook that makes every subagent launch name its model. Optional addons routed by the same tiers: an SEO, GEO and AEO skill, a UX/UI skill, and a hardware-product skill with five engineering personas and the bundled mech-engineer skill, and a patent-work skill with two personas that routes to the bundled patent-attorney skill.",
   "author": {
     "name": "Zabhahs"
   },
