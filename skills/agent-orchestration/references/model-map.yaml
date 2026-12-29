@@ -41,6 +41,7 @@ personas:
   cad-engineer: hard
   mechanical-engineer: everyday
   electronics-engineer: everyday
+  design-auditor: hard
   # added by the patent-work addon
   patent-attorney: hard
   patent-examiner: hard

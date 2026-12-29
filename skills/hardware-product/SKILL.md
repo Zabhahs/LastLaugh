@@ -45,15 +45,9 @@ From the second revision on, replace phase 5 with a model laid out in 3D from th
 
 ## Mechanical engineering practice
 
-`references/mech-practice.md` holds the working method. In short:
+The lead does not answer engineering questions. It dispatches them to the persona and skills in the table, with the owner's question quoted, and reports the result.
 
-- The lead does not answer engineering questions. It dispatches them to the persona and skills in the table, with the owner's question quoted, and reports the result.
-- The solid model is the layout. Every moving part is one rigid body moved by rigid transforms.
-- The checks are derived independently, bottom up and top down, before the model is trusted. A limit with no source is "not decided", never a pass.
-- The model builder never writes the audit. Each check must fail when the model is broken on purpose.
-- A new revision is built clean-sheet: every spring, moving part and sensor traces to a requirement, and the owner is shown what each cluster of parts costs.
-- Material follows geometry: resize the contact before choosing a costlier grade.
-- Design for the first build, and say what that build can and cannot show.
+Read `references/mech-practice.md` before dispatching any mechanism, CAD or audit work. It holds the method: layout in 3D, deriving the checks, the independent audit, clean-sheet part counts, material choice and designing for the first build.
 
 ## Fetching the third-party skills
 
@@ -67,5 +61,5 @@ Two skills named when this addon was written are listed on mcpmarket.com, which 
 
 - An agent must mark every bought-in dimension, material property and price as measured, from a datasheet, or assumed.
 - A calculation is reported with its script and inputs, so the next agent can re-run it.
-- CAD is checked by measurement (bounding box, volume, interference between named parts), not by looking at a render, and by an audit its builder did not write.
+- CAD is checked by measurement (bounding box, volume, interference between named parts), not by looking at a render.
 - Regulated products: agents list the standards and hazards they know of and say that a regulatory professional decides.

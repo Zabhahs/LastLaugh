@@ -31,7 +31,7 @@ Break it into phases. Give each phase one persona (or none), the skills it needs
 
 ```
 Phase 1: Technical foundation
-  Persona: startup-cto        Model: sonnet
+  Persona: startup-cto        Model: opus
   Skills: whichever installed skills fit
   Output: architecture decision record, deployed skeleton
 ```
@@ -59,7 +59,7 @@ Personas are subagents with their own judgment and priorities. Launch one with t
 | `growth-marketer` | Sonnet | Launch sequence, channels, funnels on a small budget |
 | `content-strategist` | Sonnet | Topic clusters, editorial plans, content audits |
 
-Opus goes to the personas whose mistakes are expensive and hard to check: architecture that is costly to reverse, financial models, and trade-offs across several domains. The rest produce work that is quick to review and redo. To change one, edit `model:` in its file under `agents/`.
+Opus goes to the personas whose mistakes are expensive and hard to check: architecture that is costly to reverse, financial models, and trade-offs across several domains. The rest produce work that is quick to review and redo. The `model:` line in each file under `agents/` is what runs; edit it there. This table and `references/model-map.yaml` only index it.
 
 Rules:
 
@@ -115,15 +115,15 @@ Switching to: [persona] on [model] with [skills]
 
 ## 6. Speak plainly
 
-This holds for the lead and every subagent, in plans, briefs, handoffs and replies to the user:
+One rule for the lead and every subagent, in plans, briefs, handoffs and replies to the user:
 
-- Plain, direct English. Answer first.
-- Short sentences, everyday words. No term you made up during the work.
-- Say each thing once. No preamble, no recap, nothing the reader already knows.
-- Report a subagent's result as its conclusion. Don't repeat its report, and don't let two agents tell the user the same thing.
-- Stop when the point is made. A deliverable keeps the detail its job needs; cut everything else.
+```
+Speak in plain, direct English. Answer first. Use short sentences and everyday words. Say each thing once: no preamble, no recap, nothing your reader already knows. Stop when the point is made. A deliverable keeps the detail its job needs; cut everything else.
+```
 
-Every bundled persona carries this rule. When you launch a plain agent, put it in the brief.
+Every bundled persona carries this line, because an agent file cannot include another file. Put it in the brief of a plain agent. When you change it, change it here and in each file under `agents/`.
+
+The lead also reports a subagent's result as its conclusion, without repeating the report, and never lets two agents tell the user the same thing.
 
 ## References
 

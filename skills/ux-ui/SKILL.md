@@ -120,22 +120,21 @@ Handoff, for a reader who saw none of the work: what changed; what was actually 
 
 ## 9. Orchestration
 
-This skill runs alone in one session. For multi-screen work it is a skill chain under LastLaugh's `agent-orchestration` (`lastlaugh:agent-orchestration` when installed as a plugin): no persona, tiers as that skill defines them, the lead session owning judgment. Without that skill installed, the table below still holds.
+This skill runs alone in one session. For multi-screen work it is a skill chain under LastLaugh's `agent-orchestration` (`lastlaugh:agent-orchestration` when installed as a plugin): no persona. That skill owns the rules: models and effort per tier (§ 4), naming the model on every launch, starting a tier down, briefing, and the handoff block between phases (§ 5). Without it installed: mechanical is `haiku`, everyday is `sonnet` at `medium`, hard is `opus`, and every launch names its model.
 
-- **One screen or one component is one session.** It is a chain of dependent steps, so splitting it is overhead. The only subagent is the § 8 reviewer.
+- **One screen or one component is one session.** The only subagent is the § 8 reviewer.
 - **Several screens are independent pieces**, and that is when to fan out. The lead does § 2 and § 3 once; the contract and the floor are the brief. Anything every screen depends on (the tokens, a shared primitive, the shell) is changed first, by one writer, before the fan-out. Then one worker per screen, no two touching the same files.
 
-| Piece | Tier | Model on the launch |
-|---|---|---|
-| Inventory: list screens, states with logic, token and arbitrary-value usage, the § 8 counts | mechanical | `haiku` |
-| Build or change one screen against the contract | everyday | `sonnet`, effort `medium` |
-| The § 8 critique; a full review; a screen that failed counts or critique twice | hard | `opus` |
-| Mode, contract, signature, direction, conflicts between the project's documents and this skill | lead | stays with the lead session; never a subagent on the lead model |
+| Piece | Tier |
+|---|---|
+| Inventory: list screens, states with logic, token and arbitrary-value usage, the § 8 counts | mechanical |
+| Build or change one screen against the contract | everyday |
+| The § 8 critique; a full review; a screen that failed counts or critique twice | hard |
+| Mode, contract, signature, direction, conflicts between the project's documents and this skill | lead, in the lead session |
 
-- **Name the model on every Agent launch**; LastLaugh's hook blocks one that does not. The counts and the build are the check, so start a tier down and re-run only the failures a tier up. On another model family, map the tiers through `agent-orchestration`'s `references/model-map.yaml`.
-- **Brief a worker as a peer who saw nothing**: the goal and why, the contract, § 4 verbatim, the files it owns, what is ruled out, and the form of the answer (the diff summary, the states built, the states listed, the checks it ran). Tell it to run a real check before reporting done.
+- **The counts and the build are the check** that lets a screen start a tier down.
+- **A worker's brief adds**: the contract, § 4 verbatim, the files it owns, and the form of the answer (the diff summary, the states built, the states listed, the checks it ran). Tell it to run a real check before reporting done.
 - **The reviewer runs in the foreground**, since the build waits on its finding. Never ask a worker or reviewer to show or explain its reasoning; ask for the finding and its evidence.
-- **Between phases**, pass the handoff block from `agent-orchestration` § 5: decisions, artifacts, open items, who is next on which model.
 
 ## 10. The upstream packages
 
