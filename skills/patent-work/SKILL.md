@@ -22,7 +22,7 @@ Parallel agents drift unless they share facts. Before any launch, the lead sessi
 - what must stay out of every output: trade secrets, credentials, personal data, third-party names
 - jurisdiction and filing type asked for
 
-Agents propose changes to the record in their reports; only the lead edits it. A fact the owner has not confirmed is written as unconfirmed, never filled in.
+The record is the plan file of `agent-orchestration` § 2, under the same rules. A fact the owner has not confirmed is written as unconfirmed, never filled in.
 
 ## Pieces
 

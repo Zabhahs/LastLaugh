@@ -7,7 +7,7 @@ description: Plan and run multi-step or cross-domain work with the cheapest mode
 
 Three decisions, in this order: whether to split the work, who does each piece, and on which model.
 
-Model facts here follow Anthropic's model-selection and cost guidance as of November 2026. Prices and rankings move; re-check before relying on a number.
+Model facts here follow Anthropic's model-selection and cost guidance as of December 2026. Prices and rankings move; re-check before relying on a number.
 
 ## 1. Decide whether to orchestrate
 
@@ -35,6 +35,8 @@ Phase 1: Technical foundation
   Skills: whichever installed skills fit
   Output: architecture decision record, deployed skeleton
 ```
+
+Write the objective, the phases and each decision to one plan file (for example `plan.md`) before the first launch, and name it in every brief. Only the lead edits it; agents propose changes in their reports. A long session loses chat history when its context is compacted; the file is what survives.
 
 Four shapes cover most work:
 
@@ -76,6 +78,10 @@ Personas cannot launch agents, and all but the two patent personas have no web t
 
 `references/utility-agents.md` has the task map, the brief for each agent, when to launch `web-researcher` on Sonnet, and how to check what comes back. Read it before the first utility launch of a session.
 
+### Software building
+
+This suite has no engineer, code reviewer, tester or security agent. Code work goes to the `ponytail` suite: the lead orchestrates ponytail's agents and skills under the rules in § 4 and § 5.
+
 Rules:
 
 1. One persona per phase. Switch between phases; don't blend two voices in one prompt.
@@ -90,13 +96,13 @@ The table names Claude models. On any other model family, read `references/model
 | Tier | Work | Model | Starting effort |
 |------|------|-------|-----------------|
 | mechanical | Web lookups, search, listing, extraction, classification, fetching, running a command and reporting, rule-based edits. High volume, checkable output. Not long agentic loops. Use the utility agents. | Haiku 5.5 (`haiku`) | default |
-| everyday | Everyday coding, multistep tool use, drafting, research that weighs sources against each other, most persona work | Sonnet 5.5 (`sonnet`) | `medium` for coding and tool use, `low` for content and extraction |
-| hard | Hard coding and debugging, work where Sonnet fell short, verification of work that matters | Opus 5.5 (`opus`) | `medium`, `high` for hard cases |
+| everyday | Everyday coding, multistep tool use, drafting, research that weighs sources against each other, most persona work | Sonnet 5.6 (`sonnet`) | `medium` for coding and tool use, `low` for content and extraction |
+| hard | Hard coding and debugging, work where Sonnet fell short, verification of work that matters | Opus 5.6 (`opus`) | `medium`, `high` for hard cases |
 | lead | Planning, orchestration, ambiguous judgment, the most demanding long-horizon reasoning | Fable 5.2 (`fable`), the lead session | `high`; lower for routine turns |
 
-List prices per million tokens, input / output: Haiku 5.5 $0.10 / $0.50, Sonnet 5.5 $2 / $10, Opus 5.5 $4 / $20, Fable 5.2 $8 / $40.
+List prices per million tokens, input / output: Haiku 5.5 $0.10 / $0.50, Sonnet 5.6 $2 / $10, Opus 5.6 $4 / $20, Fable 5.2 $8 / $40.
 
-- **Name the model on every subagent launch.** An unnamed subagent inherits the lead's model. The bundled hook blocks launches that name none.
+- **Name the model on every subagent launch.** An unnamed subagent inherits the lead's model. The bundled hook blocks a launch that names none, and one that puts a subagent on the lead model.
 - **Start one tier down and escalate on failure.** Where there is a check (tests, a rubric, a validator), run on the cheaper tier and re-run only the failures one tier up.
 - **Try lower effort before a different model.** Effort is the first cost lever, the model the last.
 - **Switch models between tasks, not inside a conversation.** A mid-conversation switch cold-starts the prompt cache. Route by launching a subagent on the right model.
@@ -118,9 +124,11 @@ Brief a subagent like a peer who has seen none of the conversation:
 
 Pass file paths, not contents. When one agent's output feeds another, have the first write to a file and give the second the path. Text relayed through the lead is paid for twice at the lead's price and stays in its context for the rest of the session.
 
+One writer per file. Give each parallel agent its own files or folder, and change anything they all depend on first, with one writer. For parallel code changes in one repository, launch each agent with `isolation: "worktree"` so it works on its own copy.
+
 Verify work that matters with a fresh subagent that gets the artifact and the spec, not your conclusion. Don't delegate what a handful of direct tool calls would do.
 
-Between phases, pass context forward:
+Between phases, append this block to the plan file and pass it forward:
 
 ```
 Phase [N] complete.
@@ -145,6 +153,7 @@ The lead also reports a subagent's result as its conclusion, without repeating t
 ## References
 
 - `references/utility-agents.md` — the utility agents in detail; see § 3 for when to read it.
+- `references/agent-format.md` — the one format every file under `agents/` follows. Read before adding or editing an agent.
 - `references/prompt-lines.md` — prompt lines to remove from older prompts, and the lines to add when a model stops early, skips verification, or over-delegates. Read when writing or auditing a system prompt or agent file.
 - `references/model-map.yaml` and `references/model-tiers.md` — the tier schema, the model that fills each tier per provider, and how to fill in a provider that is not Claude. Includes an unfilled stub for a hosted DeepSeek deployment. Read when the session runs on other models or the user asks to port the routing.
 - `references/codex-tandem.md` — running GPT-5.6 Sol through Codex alone or under Fable. Read only if the user asks about Codex or Sol.

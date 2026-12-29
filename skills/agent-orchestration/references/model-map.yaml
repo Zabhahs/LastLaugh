@@ -56,11 +56,11 @@ providers:
     environment: Claude Code (Agent tool `model` parameter, agent frontmatter `model:`)
     models:
       mechanical: { alias: haiku,  id: claude-haiku-5-5,  effort: default }
-      everyday:   { alias: sonnet, id: claude-sonnet-5-5, effort: medium }
-      hard:       { alias: opus,   id: claude-opus-5-5,   effort: medium }
+      everyday:   { alias: sonnet, id: claude-sonnet-5-6, effort: medium }
+      hard:       { alias: opus,   id: claude-opus-5-6,   effort: medium }
       lead:       { alias: fable,  id: claude-fable-5-2,  effort: high }
     effort_control: "`effort` on the launch, or /effort: low | medium | high | xhigh | max"
-    subagents: Agent tool; the bundled hook blocks a launch that names no model
+    subagents: Agent tool; the bundled hook blocks a launch that names no model or names the lead model
 
   # STUB. Example target: a hosted DeepSeek 4.1 Flash deployment and its
   # smaller and larger sibling models. The model ids below are placeholders,

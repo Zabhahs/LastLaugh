@@ -11,7 +11,7 @@ It has been used on one project (a handheld medical-device concept) across three
 
 ## The lead writes the architecture first
 
-Parallel agents diverge unless they share numbers. Before any launch, the lead session writes one architecture file: coordinate system, envelope, what moves, the assumed dimensions of bought-in parts, and known conflicts with the PRD. Every brief points to it. Agents propose changes to it in their reports; only the lead edits it.
+Parallel agents diverge unless they share numbers. Before any launch, the lead session writes one architecture file: coordinate system, envelope, what moves, the assumed dimensions of bought-in parts, and known conflicts with the PRD. It is the plan file of `agent-orchestration` § 2, under the same rules.
 
 ## Domains
 
