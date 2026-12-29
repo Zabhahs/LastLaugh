@@ -22,7 +22,7 @@ Parallel agents drift unless they share facts. Before any launch, the lead sessi
 - what must stay out of every output: trade secrets, credentials, personal data, third-party names
 - jurisdiction and filing type asked for
 
-Agents propose changes to the record in their reports; only the lead edits it. A fact the owner has not confirmed is written as unconfirmed, never filled in.
+The record is the plan file of `agent-orchestration` § 2, under the same rules. A fact the owner has not confirmed is written as unconfirmed, never filled in.
 
 ## Pieces
 
@@ -41,7 +41,7 @@ Agents propose changes to the record in their reports; only the lead edits it. A
 | Sweep of a codebase for further inventions | none, one agent per area | everyday | `references/overview.md`, `references/workflow.md` (Phase 1) |
 | Forms, fee table, checklist, PDF build and its checks | none | everyday; mechanical for pure table work | none |
 
-The skill's own `SKILL.md` links its references under other file names (for example `references/8-standard-workflow.md`). Those names do not exist, and the checklist it points to at `references/standards.md` § 7.10 is in `references/pitfalls.md` at 10.4. The real files are the nine in `references/skill-map.md` beside this file. Give agents the real names.
+The skill's own `SKILL.md` links its references under file names that do not exist. `references/skill-map.md` beside this file gives the real file for each. Give agents the real names, as the table above does.
 
 How an agent loads the skill: with the Skill tool, `patent-attorney` (or `lastlaugh:patent-attorney` when installed as a plugin). Without it, the lead puts the folder's full path in the brief and the agent reads `SKILL.md` and the references named for its piece.
 

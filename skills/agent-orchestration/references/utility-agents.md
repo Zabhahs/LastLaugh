@@ -1,6 +1,6 @@
 # Utility agents
 
-Four Haiku agents take the work that fills a context without needing judgment: web lookups, finding things in files, running commands, rule-based edits. The point is twofold. Haiku costs a small fraction of the lead's price per token, and the search results, logs and file contents stay in the utility agent's context, so the lead and the personas keep theirs for the decision.
+The detail behind `SKILL.md` § 3: which task goes to which of the four Haiku agents, the research handoff, the briefs and the checks.
 
 ## What goes where
 
@@ -19,15 +19,13 @@ Keep on the lead or a higher tier:
 
 - Phase handoff notes. They need the lead's context, which a fresh agent does not have.
 - Synthesis across sources that disagree, or judging how good a study is. Launch `web-researcher` with `model: sonnet` (see below).
-- Verification of work that matters. That is the hard tier.
 - Anything with no cheap way to check the result.
-- Anything two or three direct tool calls would do. A launch has overhead of its own.
+
+`SKILL.md` § 4 and § 5 cover the rest: verification goes to the hard tier, and a handful of direct tool calls needs no launch.
 
 ## Research for personas
 
-A subagent cannot launch another subagent, and only the two patent personas have web tools. Research for the others therefore goes through the lead, in one of two ways.
-
-The patent personas (`patent-attorney`, `patent-examiner`) do their own prior-art searching under their own confidentiality rules. Do not route that to `web-researcher`, and never put draft or claim text in a research brief: a search query is a disclosure to an outside service.
+Research for a persona goes through the lead, in one of two ways. The patent personas are the exception; `SKILL.md` § 3 has their rule.
 
 **Before the phase.** When planning a phase, list the current external facts the persona will need. Launch one `web-researcher` per question, in parallel, each writing to its own file under `research/`. Put the file paths in the persona's brief. The persona reads the files; the lead carries only the five-line summaries.
 

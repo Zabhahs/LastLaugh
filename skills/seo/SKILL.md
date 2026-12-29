@@ -117,23 +117,22 @@ With the package in § 8 fetched and Tier B set up, claude-seo's `google_report.
 
 ## 7. Orchestration
 
-This skill is a skill chain under `agent-orchestration`: tiers as that skill defines them, the lead session owning judgment.
+This skill is a skill chain under `agent-orchestration`. That skill owns the rules: models and effort per tier (§ 4), naming the model on every launch, starting a tier down, briefing, and the handoff block between phases (§ 5). This section adds only what is specific to SEO.
 
-- **A quick audit, one page or one topic is one session.** It is a chain of dependent steps; splitting it is overhead.
+- **A quick audit, one page or one topic is one session.**
 - **A full audit is many independent pieces**, and that is when to fan out. The lead does § 2 and the collect step once, saves the fetched pages to one folder (`<domain>-audit/raw/` in the scratchpad, as claude-seo's Stage 0 does), and every worker reads that folder instead of fetching again.
 - **A plan takes a persona, one per phase**: `content-strategist` for topic clusters, briefs and the editorial system; `growth-marketer` when the question is whether organic search is the right channel and in what order; `startup-cto` only when a finding needs an architecture change (rendering strategy, routing). Audits and fixes need no persona.
 
-| Piece | Tier | Model on the launch |
-|---|---|---|
-| Fetch and list: page map, sitemap and robots contents, schema types per page, title and meta table, running a Tier B script and reporting its output | mechanical | `haiku` |
-| One specialist over the shared corpus: technical, content, schema, sitemap, performance, GEO, agent readiness, SXO, cluster, backlinks | everyday | `sonnet`, effort `medium` (`low` for content extraction) |
-| Check the Critical findings and any JSON-LD or metadata fix before it is applied; a specialist whose output failed its check twice | hard | `opus` |
-| Mode, scores, synthesis, priorities, what to ask the owner | lead | stays with the lead session; never a Fable subagent |
+| Piece | Tier |
+|---|---|
+| Fetch and list: page map, sitemap and robots contents, schema types per page, title and meta table, running a Tier B script and reporting its output | mechanical |
+| One specialist over the shared corpus: technical, content, schema, sitemap, performance, GEO, agent readiness, SXO, cluster, backlinks | everyday |
+| Check the Critical findings and any JSON-LD or metadata fix before it is applied; a specialist whose output failed its check twice | hard |
+| Mode, scores, synthesis, priorities, what to ask the owner | lead, in the lead session |
 
-- **claude-seo's twenty agents are not registered as agent types here.** Launch a `general-purpose` agent with the model named, and make its brief: read `<this skill's folder>/claude-seo/agents/<name>.md` as your role and `<this skill's folder>/claude-seo/skills/<name>/SKILL.md` as your method, then § 4 of this file verbatim, the corpus folder, and the form of the answer (findings with evidence, as `findings/<name>.md`). Their files set `model: sonnet`, which matches the table; the model on the launch is what counts.
-- **Name the model on every Agent launch**; the model-check hook blocks one that does not. The evidence rule is the check, so start a tier down and re-run only the failures a tier up.
+- **claude-seo's twenty agents are not registered as agent types here.** Launch a `general-purpose` agent with the model named, and make its brief: read `<this skill's folder>/claude-seo/agents/<name>.md` as your role and `<this skill's folder>/claude-seo/skills/<name>/SKILL.md` as your method, then § 4 of this file verbatim, the corpus folder, and the form of the answer (findings with evidence, as `findings/<name>.md`). Their files set `model: sonnet`, the everyday tier; the model on the launch is what counts.
+- **The evidence rule (§ 4.2) is the check** that lets a piece start a tier down.
 - **Skip a specialist the site does not need**: local and maps without a physical business, e-commerce without products, hreflang with one language, drift without a baseline, anything that needs a tier that is not available.
-- **Between phases**, pass the handoff block from `agent-orchestration` § 5.
 
 ## 8. The upstream package
 

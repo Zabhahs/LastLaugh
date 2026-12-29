@@ -53,3 +53,7 @@ Before reporting progress, audit each claim against a tool result from this sess
 ```
 Write for an intelligent but low-context reader. The person reading has not seen your tool calls, your reasoning or the files you opened. Put the key points in the first few sentences. Use plain words and full sentences. Do not use a term or abbreviation that you made up during the work.
 ```
+
+## Long, repetitive answers
+
+Use the line in `SKILL.md` § 6. Every bundled persona already carries it.

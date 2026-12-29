@@ -121,9 +121,13 @@ The routing is defined by tier (mechanical, everyday, hard, lead), not by vendor
 
 ## Notes
 
-- The hook needs `jq`. Without it, launches are allowed.
+- The hook reads its input with `jq`, `python3` or `node`, whichever it finds first. With none of them, launches are allowed.
+- The hook also blocks a subagent launched on the lead model (Fable). Set `LASTLAUGH_ALLOW_LEAD_SUBAGENT=1` to allow it.
 - The hook applies to every subagent launch wherever the plugin is enabled. Forks, and agents whose definition sets a model, pass.
-- Model names and prices in the skill follow Anthropic's guidance as of November 2026. Re-check them over time.
+- Model names and prices in the skill follow Anthropic's guidance as of December 2026. Re-check them over time.
+- Software building (engineering, code review, testing, security) is not in this suite. The skill routes it to the skills of [ponytail](https://github.com/DietrichGebert/ponytail) (MIT), a separate plugin you install yourself: `/plugin marketplace add DietrichGebert/ponytail`, then `/plugin install ponytail@ponytail`. None of its files is included here.
+- Every agent file follows one format, in `skills/agent-orchestration/references/agent-format.md`. Run `python3 scripts/check.py` (needs PyYAML) after changing an agent, the model map or the hook; CI runs it on every pull request.
+- Releases are listed in `CHANGELOG.md`.
 
 ## Layout
 
@@ -132,6 +136,7 @@ The routing is defined by tier (mechanical, everyday, hard, lead), not by vendor
 skills/agent-orchestration/
   SKILL.md
   references/utility-agents.md
+  references/agent-format.md
   references/prompt-lines.md
   references/model-map.yaml
   references/model-tiers.md
@@ -143,6 +148,9 @@ skills/patent-work/       the patent addon: SKILL.md and references/skill-map.md
 skills/patent-attorney/  the patent-attorney skill from awesome-skills, unmodified, plus SHA256SUMS
 agents/           the seven personas, four Haiku utility agents, plus five personas for the hardware addon and two for the patent addon
 hooks/            hooks.json and the model check
+scripts/check.py  consistency checks for agents, the model map, manifests and the hook
+.github/          the CI workflow that runs the checks
+CHANGELOG.md      every release, newest first
 LICENSE           MIT license for this repository
 NOTICE.md         attribution and license for adapted material
 ```
