@@ -125,7 +125,7 @@ The routing is defined by tier (mechanical, everyday, hard, lead), not by vendor
 - The hook also blocks a subagent launched on the lead model (Fable). Set `LASTLAUGH_ALLOW_LEAD_SUBAGENT=1` to allow it.
 - The hook applies to every subagent launch wherever the plugin is enabled. Forks, and agents whose definition sets a model, pass.
 - Model names and prices in the skill follow Anthropic's guidance as of December 2026. Re-check them over time.
-- Software building (engineering, code review, testing, security) is not in this suite. The skill routes it to the `ponytail` suite.
+- Software building (engineering, code review, testing, security) is not in this suite. The skill routes it to the skills of [ponytail](https://github.com/DietrichGebert/ponytail) (MIT), a separate plugin you install yourself: `/plugin marketplace add DietrichGebert/ponytail`, then `/plugin install ponytail@ponytail`. None of its files is included here.
 - Every agent file follows one format, in `skills/agent-orchestration/references/agent-format.md`. Run `python3 scripts/check.py` (needs PyYAML) after changing an agent, the model map or the hook; CI runs it on every pull request.
 - Releases are listed in `CHANGELOG.md`.
 

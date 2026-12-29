@@ -8,7 +8,7 @@ Every release of the LastLaugh plugin, newest first. The format follows [Keep a 
 - A plain-speech rule for the lead and every agent: answer first, short plain sentences, say each thing once.
 - One format for every agent file, described in `references/agent-format.md`.
 - A plan file as the shared state of an orchestration, and a one-writer-per-file rule for parallel agents.
-- Routing of software-building work to the `ponytail` suite.
+- Routing of software-building work to the skills of the separately installed `ponytail` plugin, each on a model tier.
 - `scripts/check.py` and a CI workflow that run it on every push and pull request.
 - This changelog.
 

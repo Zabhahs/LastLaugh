@@ -80,7 +80,19 @@ Personas cannot launch agents, and all but the two patent personas have no web t
 
 ### Software building
 
-This suite has no engineer, code reviewer, tester or security agent. Code work goes to the `ponytail` suite: the lead orchestrates ponytail's agents and skills under the rules in § 4 and § 5.
+This suite has no engineer, code reviewer, tester or security agent. Code work uses the [ponytail](https://github.com/DietrichGebert/ponytail) plugin, which is installed separately and not bundled here. Ponytail has skills and no agents, so launch a plain agent with the model named and tell it which skill to load (`ponytail:<name>` when installed as a plugin).
+
+| Piece | Skill | Tier |
+|-------|-------|------|
+| Write, fix or refactor code | `ponytail` | everyday; hard where Sonnet fell short |
+| Review a change, by an agent that did not write it | `ponytail-review` | hard |
+| Audit a whole repository: bugs, security, load, untested risk, what to delete | `ponytail-audit` | hard |
+| List the shortcuts the code deferred | `ponytail-debt` | mechanical |
+| Take one task to a reviewed pull request | `ponytail-task-to-pr` | Only when the user calls it by name: it pushes and posts on GitHub. Name `opus` on its review agents. |
+
+- Send test runs and builds to `runner`, and code lookups to `scout`.
+- While ponytail mode is on, its hook adds its coding rules to every subagent, the personas included. Set `PONYTAIL_SUBAGENT_MATCHER` to a pattern such as `general` to keep them to coding agents.
+- Without ponytail installed, use plain agents on the same tiers and verify with a fresh one.
 
 Rules:
 
