@@ -47,6 +47,7 @@ Launch it with `model: sonnet` when the question needs judgment about evidence:
 - sources are known or found to disagree and someone has to weigh them
 - the answer depends on how good the studies are (sample, method, who funded it)
 - more than a handful of sources have to be combined into one picture
+- the primary text is paywalled and the answer has to be pieced together from previews, test reports and guidance, as with most safety standards. In a test on fan safety standards, Haiku correctly reported the clause values as not found, while Sonnet recovered them from standard previews and published test reports.
 - a first Haiku pass came back with "sources disagree" on the point that matters
 
 Split a broad question into narrow ones first. Five Haiku lookups in parallel usually beat one long Sonnet search, and a long open-ended loop is where Haiku does worst.
