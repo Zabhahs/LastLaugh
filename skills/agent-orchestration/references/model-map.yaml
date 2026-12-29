@@ -36,6 +36,11 @@ personas:
   product-manager: everyday
   growth-marketer: everyday
   content-strategist: everyday
+  # utility agents
+  web-researcher: mechanical
+  scout: mechanical
+  runner: mechanical
+  clerk: mechanical
   # added by the hardware-product addon
   industrial-designer: hard
   cad-engineer: hard

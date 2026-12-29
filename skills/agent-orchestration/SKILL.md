@@ -72,7 +72,7 @@ Four Haiku agents do the work that fills a context without needing judgment. Use
 | `runner` | Running a command whose output is long | Result, counts and the failing lines only |
 | `clerk` | Edits that follow a rule you can state in a sentence | The list of files changed |
 
-Personas cannot launch agents, and all but the two patent personas have no web tools. The patent personas search for themselves under their own confidentiality rules; never put draft or claim text in a `web-researcher` brief. For the rest, when a phase needs current external facts, launch `web-researcher` first (one per question, in parallel) and put the resulting file paths in the persona's brief. A persona that still lacks a fact ends its answer with a `Research needed:` list; launch the lookups, then resume that persona with the paths.
+Personas cannot launch agents, and all but the two patent personas have no web tools. The patent personas search for themselves under their own confidentiality rules; never put draft or claim text in a `web-researcher` brief, because a search query is a disclosure to an outside service. For the rest, when a phase needs current external facts, launch `web-researcher` first (one per question, in parallel) and put the resulting file paths in the persona's brief. A persona that still lacks a fact ends its answer with a `Research needed:` list; launch the lookups, then resume that persona with the paths.
 
 `references/utility-agents.md` has the task map, the brief for each agent, when to launch `web-researcher` on Sonnet, and how to check what comes back. Read it before the first utility launch of a session.
 
@@ -138,13 +138,13 @@ One rule for the lead and every subagent, in plans, briefs, handoffs and replies
 Speak in plain, direct English. Answer first. Use short sentences and everyday words. Say each thing once: no preamble, no recap, nothing your reader already knows. Stop when the point is made. A deliverable keeps the detail its job needs; cut everything else.
 ```
 
-Every bundled persona carries this line, because an agent file cannot include another file. Put it in the brief of a plain agent. When you change it, change it here and in each file under `agents/`.
+Every bundled persona and utility agent carries this line, because an agent file cannot include another file. Put it in the brief of a plain agent. When you change it, change it here and in each file under `agents/`.
 
 The lead also reports a subagent's result as its conclusion, without repeating the report, and never lets two agents tell the user the same thing.
 
 ## References
 
-- `references/utility-agents.md` — what goes to `web-researcher`, `scout`, `runner` and `clerk`, the research handoff for personas, Haiku versus Sonnet for research, the brief for each, and how to check results. Read before the first utility launch of a session.
+- `references/utility-agents.md` — the utility agents in detail; see § 3 for when to read it.
 - `references/prompt-lines.md` — prompt lines to remove from older prompts, and the lines to add when a model stops early, skips verification, or over-delegates. Read when writing or auditing a system prompt or agent file.
 - `references/model-map.yaml` and `references/model-tiers.md` — the tier schema, the model that fills each tier per provider, and how to fill in a provider that is not Claude. Includes an unfilled stub for a hosted DeepSeek deployment. Read when the session runs on other models or the user asks to port the routing.
 - `references/codex-tandem.md` — running GPT-5.6 Sol through Codex alone or under Fable. Read only if the user asks about Codex or Sol.
