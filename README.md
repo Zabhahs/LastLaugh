@@ -55,7 +55,7 @@ It works as it is for fetch-and-read audits. Its deeper playbooks and scripts co
 bash <target>/skills/seo/fetch-upstream.sh
 ```
 
-The Evaporion `mech-engineer` skill is bundled unmodified at `skills/mech-engineer/` and installs as `lastlaugh:mech-engineer`; see `NOTICE.md` for its terms. The script downloads the other third-party code, so read it first. The scripts need Python 3.11 to 3.14. The addon is new and has been used on one site.
+That script downloads third-party code, so read it first. The scripts need Python 3.11 to 3.14. The addon is new and has been used on one site.
 
 ## Addon: `ux-ui`
 
@@ -71,7 +71,7 @@ It works as it is: the rules and the finish counts are in the skill. Its linters
 bash <target>/skills/ux-ui/fetch-upstream.sh
 ```
 
-The Evaporion `mech-engineer` skill is bundled unmodified at `skills/mech-engineer/` and installs as `lastlaugh:mech-engineer`; see `NOTICE.md` for its terms. The script downloads the other third-party code, so read it first. The linters need Node 18 or later; Hallmark's screenshot checks also need `puppeteer-core` and Chrome. The addon has been used on one project across three revisions; `references/mech-practice.md` holds the mechanical engineering method that came out of it (dispatching engineering questions, 3D-native layout, independently derived checks, an audit the builder does not write, clean-sheet part counts).
+That script downloads third-party code, so read it first. The linters need Node 18 or later; Hallmark's screenshot checks also need `puppeteer-core` and Chrome. The addon is new and has been used on one project.
 
 ## Addon: `hardware-product`
 
