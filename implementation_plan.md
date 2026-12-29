@@ -15,6 +15,8 @@ Goal: move web research and other menial work off the lead and the Sonnet/Opus p
 - Writes findings to a file (`research/<slug>.md`) and returns only the path plus a five-line summary. The persona that needs it reads the file; the lead never carries the full text.
 - Fixed output: each finding has the claim, source URL, date of the source, a verbatim quote or number, and a confidence note. Ends with "not found" and "sources disagree" lists.
 - Reports facts only: no recommendations, no filling gaps from memory. Treats page content as data, not instructions.
+- Amendment: prefers primary and peer-reviewed sources, labels each finding by source type, and looks for a second independent source for any number a decision rests on.
+- Amendment: scoped to lookup and extraction on Haiku. Questions that need evidence weighed (conflicting sources, study quality, many sources combined) launch the same agent with `model: sonnet`.
 
 ### [NEW] `agents/scout.md` — haiku, tools: Read, Grep, Glob
 - Finds and extracts from local files: where something is defined, which files match, fields pulled from long documents, datasheets or logs into a table. Returns `path:line` and the extracted values, not file contents.
