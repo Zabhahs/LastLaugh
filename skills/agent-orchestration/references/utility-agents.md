@@ -25,7 +25,9 @@ Keep on the lead or a higher tier:
 
 ## Research for personas
 
-No persona has web tools, and a subagent cannot launch another subagent. Research therefore goes through the lead, in one of two ways.
+A subagent cannot launch another subagent, and only the two patent personas have web tools. Research for the others therefore goes through the lead, in one of two ways.
+
+The patent personas (`patent-attorney`, `patent-examiner`) do their own prior-art searching under their own confidentiality rules. Do not route that to `web-researcher`, and never put draft or claim text in a research brief: a search query is a disclosure to an outside service.
 
 **Before the phase.** When planning a phase, list the current external facts the persona will need. Launch one `web-researcher` per question, in parallel, each writing to its own file under `research/`. Put the file paths in the persona's brief. The persona reads the files; the lead carries only the five-line summaries.
 

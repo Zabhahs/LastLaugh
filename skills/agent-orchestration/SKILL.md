@@ -72,7 +72,7 @@ Four Haiku agents do the work that fills a context without needing judgment. Use
 | `runner` | Running a command whose output is long | Result, counts and the failing lines only |
 | `clerk` | Edits that follow a rule you can state in a sentence | The list of files changed |
 
-Personas have no web tools and cannot launch agents. When a phase needs current external facts, launch `web-researcher` first (one per question, in parallel) and put the resulting file paths in the persona's brief. A persona that still lacks a fact ends its answer with a `Research needed:` list; launch the lookups, then resume that persona with the paths.
+Personas cannot launch agents, and all but the two patent personas have no web tools. The patent personas search for themselves under their own confidentiality rules; never put draft or claim text in a `web-researcher` brief. For the rest, when a phase needs current external facts, launch `web-researcher` first (one per question, in parallel) and put the resulting file paths in the persona's brief. A persona that still lacks a fact ends its answer with a `Research needed:` list; launch the lookups, then resume that persona with the paths.
 
 `references/utility-agents.md` has the task map, the brief for each agent, when to launch `web-researcher` on Sonnet, and how to check what comes back. Read it before the first utility launch of a session.
 
