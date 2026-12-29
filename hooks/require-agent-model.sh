@@ -25,6 +25,8 @@ fi
 cat >&2 <<'MSG'
 Blocked: this subagent launch names no model. Set `model`:
 haiku for mechanical, checkable work (search, extraction, fetching, running a command and reporting),
-sonnet for everyday coding, drafting and research, opus for hard coding and verification. Then launch it again.
+sonnet for everyday coding, drafting and research that weighs sources, opus for hard coding and verification.
+For mechanical work prefer the bundled Haiku agents, which set their own model: web-researcher, scout, runner, clerk.
+Then launch it again.
 MSG
 exit 2

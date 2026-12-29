@@ -4,6 +4,7 @@ Agent orchestration for Claude Code, in one package:
 
 - **One skill**, `agent-orchestration`: decides whether work should be split at all, plans it in phases, picks a persona per phase, routes each task to the cheapest model that does it well, and covers briefing, verification and handoff.
 - **Seven persona subagents**: `startup-cto`, `finance-lead` and `solo-founder` on Opus, where mistakes are expensive and hard to check; `devops-engineer`, `product-manager`, `growth-marketer` and `content-strategist` on Sonnet. The `hardware-product` addon adds five more: `industrial-designer`, `cad-engineer` and `design-auditor` on Opus, `mechanical-engineer` and `electronics-engineer` on Sonnet. The `patent-work` addon adds two on Opus: `patent-attorney` and `patent-examiner`.
+- **Four Haiku utility agents** that keep menial work out of the lead's context: `web-researcher` (sourced web lookups written to a file, primary and peer-reviewed sources first), `scout` (find and extract from local files), `runner` (run a command, report failures only) and `clerk` (rule-based edits). Apart from the two patent personas, the personas have no web tools, so research reaches them as a file path in their brief; a persona that lacks a fact returns a `Research needed:` list instead of answering from memory.
 - **One hook** that blocks any subagent launch that names no model, so a subagent never silently inherits the lead session's model.
 
 ## Install as a plugin
@@ -107,8 +108,8 @@ The addon has been used on one project: three US provisional applications drafte
 
 | Work | Model |
 |------|-------|
-| Mechanical, checkable: search, extraction, fetching, running a command | Haiku |
-| Everyday coding, drafting, research, most personas | Sonnet |
+| Mechanical, checkable: web lookups, search, extraction, fetching, running a command, rule-based edits | Haiku, through the utility agents |
+| Everyday coding, drafting, research that weighs sources, most personas | Sonnet |
 | Hard coding, verification of work that matters, high-stakes personas | Opus |
 | Planning, orchestration, ambiguous judgment | Fable, as the lead session |
 
@@ -130,6 +131,7 @@ The routing is defined by tier (mechanical, everyday, hard, lead), not by vendor
 .claude-plugin/   plugin and marketplace manifests
 skills/agent-orchestration/
   SKILL.md
+  references/utility-agents.md
   references/prompt-lines.md
   references/model-map.yaml
   references/model-tiers.md
@@ -139,7 +141,7 @@ skills/ux-ui/     the ux-ui addon: SKILL.md and fetch-upstream.sh
 skills/hardware-product/  the hardware addon: SKILL.md, references/upstream-map.md, fetch-upstream.sh
 skills/patent-work/       the patent addon: SKILL.md and references/skill-map.md
 skills/patent-attorney/  the patent-attorney skill from awesome-skills, unmodified, plus SHA256SUMS
-agents/           the seven personas, plus five for the hardware addon and two for the patent addon
+agents/           the seven personas, four Haiku utility agents, plus five personas for the hardware addon and two for the patent addon
 hooks/            hooks.json and the model check
 LICENSE           MIT license for this repository
 NOTICE.md         attribution and license for adapted material

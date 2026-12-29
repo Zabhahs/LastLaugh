@@ -1,6 +1,6 @@
 ---
 name: agent-orchestration
-description: Plan and run multi-step or cross-domain work with the cheapest model that does each piece well. Decides whether to orchestrate at all, splits work into phases, picks a persona agent per phase (startup-cto, growth-marketer, solo-founder, product-manager, content-strategist, devops-engineer, finance-lead), routes each task to Haiku, Sonnet, Opus or Fable at the right effort, briefs and verifies subagents, and hands context between phases. Use when asked to orchestrate, delegate, plan phased work, run a persona, choose which model or effort to use, set up advisor mode, or cut token cost on agent work.
+description: Plan and run multi-step or cross-domain work with the cheapest model that does each piece well. Decides whether to orchestrate at all, splits work into phases, picks a persona agent per phase (startup-cto, growth-marketer, solo-founder, product-manager, content-strategist, devops-engineer, finance-lead), routes each task to Haiku, Sonnet, Opus or Fable at the right effort, sends web research, file lookups, command runs and rule-based edits to Haiku utility agents (web-researcher, scout, runner, clerk), briefs and verifies subagents, and hands context between phases. Use when asked to orchestrate, delegate, plan phased work, run a persona, research something for an agent, choose which model or effort to use, set up advisor mode, or cut token cost on agent work, and whenever a task needs current facts from the web, a long command output, or a search through many files.
 ---
 
 # Agent orchestration
@@ -61,6 +61,21 @@ Personas are subagents with their own judgment and priorities. Launch one with t
 
 Opus goes to the personas whose mistakes are expensive and hard to check: architecture that is costly to reverse, financial models, and trade-offs across several domains. The rest produce work that is quick to review and redo. The `model:` line in each file under `agents/` is what runs; edit it there. This table and `references/model-map.yaml` only index it.
 
+### Utility agents
+
+Four Haiku agents do the work that fills a context without needing judgment. Use them from the lead so that search results, logs and file contents never enter the lead's context or a persona's.
+
+| Agent | Use for | Returns |
+|-------|---------|---------|
+| `web-researcher` | One narrow factual question from the web: prices, versions, specs, standards, regulations, study findings | A file of sourced findings, each labeled by source type, plus a five-line summary |
+| `scout` | Finding and extracting from local files | `path:line` locations or a table |
+| `runner` | Running a command whose output is long | Result, counts and the failing lines only |
+| `clerk` | Edits that follow a rule you can state in a sentence | The list of files changed |
+
+Personas cannot launch agents, and all but the two patent personas have no web tools. The patent personas search for themselves under their own confidentiality rules; never put draft or claim text in a `web-researcher` brief. For the rest, when a phase needs current external facts, launch `web-researcher` first (one per question, in parallel) and put the resulting file paths in the persona's brief. A persona that still lacks a fact ends its answer with a `Research needed:` list; launch the lookups, then resume that persona with the paths.
+
+`references/utility-agents.md` has the task map, the brief for each agent, when to launch `web-researcher` on Sonnet, and how to check what comes back. Read it before the first utility launch of a session.
+
 Rules:
 
 1. One persona per phase. Switch between phases; don't blend two voices in one prompt.
@@ -74,8 +89,8 @@ The table names Claude models. On any other model family, read `references/model
 
 | Tier | Work | Model | Starting effort |
 |------|------|-------|-----------------|
-| mechanical | Search, listing, extraction, classification, fetching, running a command and reporting. High volume, checkable output. Not long agentic loops. | Haiku 5.5 (`haiku`) | default |
-| everyday | Everyday coding, multistep tool use, drafting, ordinary research, most persona work | Sonnet 5.5 (`sonnet`) | `medium` for coding and tool use, `low` for content and extraction |
+| mechanical | Web lookups, search, listing, extraction, classification, fetching, running a command and reporting, rule-based edits. High volume, checkable output. Not long agentic loops. Use the utility agents. | Haiku 5.5 (`haiku`) | default |
+| everyday | Everyday coding, multistep tool use, drafting, research that weighs sources against each other, most persona work | Sonnet 5.5 (`sonnet`) | `medium` for coding and tool use, `low` for content and extraction |
 | hard | Hard coding and debugging, work where Sonnet fell short, verification of work that matters | Opus 5.5 (`opus`) | `medium`, `high` for hard cases |
 | lead | Planning, orchestration, ambiguous judgment, the most demanding long-horizon reasoning | Fable 5.2 (`fable`), the lead session | `high`; lower for routine turns |
 
@@ -100,6 +115,8 @@ Brief a subagent like a peer who has seen none of the conversation:
 - the files or sources to read
 - a narrow, explicit scope
 - the form of the answer you want back (the conclusion, not file dumps), in plain words and as short as the content allows
+
+Pass file paths, not contents. When one agent's output feeds another, have the first write to a file and give the second the path. Text relayed through the lead is paid for twice at the lead's price and stays in its context for the rest of the session.
 
 Verify work that matters with a fresh subagent that gets the artifact and the spec, not your conclusion. Don't delegate what a handful of direct tool calls would do.
 
@@ -127,6 +144,7 @@ The lead also reports a subagent's result as its conclusion, without repeating t
 
 ## References
 
+- `references/utility-agents.md` — what goes to `web-researcher`, `scout`, `runner` and `clerk`, the research handoff for personas, Haiku versus Sonnet for research, the brief for each, and how to check results. Read before the first utility launch of a session.
 - `references/prompt-lines.md` — prompt lines to remove from older prompts, and the lines to add when a model stops early, skips verification, or over-delegates. Read when writing or auditing a system prompt or agent file.
 - `references/model-map.yaml` and `references/model-tiers.md` — the tier schema, the model that fills each tier per provider, and how to fill in a provider that is not Claude. Includes an unfilled stub for a hosted DeepSeek deployment. Read when the session runs on other models or the user asks to port the routing.
 - `references/codex-tandem.md` — running GPT-5.6 Sol through Codex alone or under Fable. Read only if the user asks about Codex or Sol.
@@ -137,3 +155,4 @@ The lead also reports a subagent's result as its conclusion, without repeating t
 2. Does each phase have an output and a way to check it?
 3. Does every subagent launch name a model, one tier down where a check exists?
 4. Is effort set to match the work?
+5. Is any web lookup, file search, command run or rule-based edit about to happen on the lead or a persona that a utility agent could do?
