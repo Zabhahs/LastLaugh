@@ -99,7 +99,7 @@ Brief a subagent like a peer who has seen none of the conversation:
 - what is already ruled out
 - the files or sources to read
 - a narrow, explicit scope
-- the form of the answer you want back (the conclusion, not file dumps)
+- the form of the answer you want back (the conclusion, not file dumps), in plain words and as short as the content allows
 
 Verify work that matters with a fresh subagent that gets the artifact and the spec, not your conclusion. Don't delegate what a handful of direct tool calls would do.
 
@@ -112,6 +112,18 @@ Artifacts: [files and docs created]
 Open items: [what the next phase must resolve]
 Switching to: [persona] on [model] with [skills]
 ```
+
+## 6. Speak plainly
+
+This holds for the lead and every subagent, in plans, briefs, handoffs and replies to the user:
+
+- Plain, direct English. Answer first.
+- Short sentences, everyday words. No term you made up during the work.
+- Say each thing once. No preamble, no recap, nothing the reader already knows.
+- Report a subagent's result as its conclusion. Don't repeat its report, and don't let two agents tell the user the same thing.
+- Stop when the point is made. A deliverable keeps the detail its job needs; cut everything else.
+
+Every bundled persona carries this rule. When you launch a plain agent, put it in the brief.
 
 ## References
 

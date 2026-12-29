@@ -53,3 +53,11 @@ Before reporting progress, audit each claim against a tool result from this sess
 ```
 Write for an intelligent but low-context reader. The person reading has not seen your tool calls, your reasoning or the files you opened. Put the key points in the first few sentences. Use plain words and full sentences. Do not use a term or abbreviation that you made up during the work.
 ```
+
+## Long, repetitive answers
+
+The line every bundled persona carries. Add it to a plain agent's brief.
+
+```
+Speak in plain, direct English. Answer first. Use short sentences and everyday words. Say each thing once: no preamble, no recap, nothing your reader already knows. Stop when the point is made. A deliverable keeps the detail its job needs; cut everything else.
+```
