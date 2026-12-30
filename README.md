@@ -151,15 +151,28 @@ hooks/            hooks.json and the model check
 scripts/check.py  consistency checks for agents, the model map, manifests and the hook
 .github/          the CI workflow that runs the checks
 CHANGELOG.md      every release, newest first
-LICENSE           MIT license for this repository
-NOTICE.md         attribution and license for adapted material
+LICENSE           dual license (noncommercial-free / commercial-paid) for the original work
+COMMERCIAL-LICENSE.md  when you need a paid license and how to request one
+NOTICE.md         attribution and license for adapted and bundled material
 ```
 
 ## License
 
-MIT. See `LICENSE`.
+**Dual-licensed.** The original work in this repository (the "Covered Works") is
+**free for noncommercial use with attribution** and **paid for commercial use**.
+See `LICENSE`; the noncommercial tier uses the [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) terms.
 
-The personas and the phase structure are adapted from [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills), also MIT. Its copyright notice and license text are kept in `NOTICE.md`, as that license requires.
+- **Attribution (required, both tiers):** any copy, deployment, derivative, or output must visibly display
+  `Built with LastLaugh — Copyright (c) 2026 Zabhahs — https://github.com/Zabhahs/LastLaugh`.
+- **Commercial use** (for-profit business, monetized product/service, or model training) requires a paid license — see `COMMERCIAL-LICENSE.md`.
+- **No repackaging** of the Covered Works as a competing skill/plugin/template without a written license.
+- **"LastLaugh"** is a trademark; the license grants no trademark rights beyond attribution and nominative reference.
+
+This dual license applies **only** to the Covered Works. The bundled third-party
+skills (`skills/patent-attorney/`, `skills/mech-engineer/`) remain under their own
+licenses in `NOTICE.md`, and are not relicensed here.
+
+The personas and the phase structure are adapted from [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) (MIT). Its copyright notice and license text are kept in `NOTICE.md`, as that license requires.
 
 The `seo` addon is synthesized from [SEO-GEO-AEO-Skill](https://github.com/SNLabat/SEO-GEO-AEO-Skill) and [claude-seo](https://github.com/AgriciDaniel/claude-seo). Neither project's files are included in this repository.
 

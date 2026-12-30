@@ -1,21 +1,297 @@
-MIT License
+LastLaugh License
+=================
 
-Copyright (c) 2026 Zabhahs
+Copyright (c) 2026 Zabhahs. All rights reserved except as expressly granted below.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+LastLaugh is dual-licensed. Your rights depend on (a) WHICH files you use and
+(b) WHETHER your use is commercial:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+  - Noncommercial use of the Covered Works ........ free, under Section 2.
+  - Commercial use of the Covered Works ........... paid, under Section 3.
+  - Bundled third-party works ..................... their own licenses only
+                                                    (Section 1, NOTICE.md).
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+All use is subject to the Additional Terms in Section 4 (attribution, no
+repackaging, trademark) and to Section 5 (termination and remedies).
+
+This is the license text, not legal advice. Have counsel review it, and fill
+in the bracketed [ ... ] placeholders, before you rely on it.
+
+--------------------------------------------------------------------------------
+1. SCOPE — WHAT THIS LICENSE COVERS
+--------------------------------------------------------------------------------
+
+"Covered Works" means the original material authored for this repository by the
+copyright holder (Zabhahs), including without limitation:
+
+  - skills/agent-orchestration/   (SKILL.md and references/)
+  - skills/hardware-product/      (SKILL.md, references/, fetch-upstream.sh)
+  - skills/patent-work/           (SKILL.md, references/)
+  - skills/seo/                   (SKILL.md, fetch-upstream.sh)
+  - skills/ux-ui/                 (SKILL.md, fetch-upstream.sh)
+  - agents/                       (the persona and utility-agent files, as
+                                   authored and adapted for this repository)
+  - hooks/, scripts/
+  - README.md, CHANGELOG.md, NOTICE.md, .claude-plugin/plugin.json
+  - every other file in this repository that is NOT a Bundled Work below.
+
+"Bundled Works" means third-party material redistributed in this repository.
+Bundled Works are NOT licensed to you by Zabhahs and are governed SOLELY by
+their own licenses, as recorded in NOTICE.md:
+
+  - skills/patent-attorney/   — Copyright neo.ai; "MIT License with Attribution
+                                Requirement" (text in NOTICE.md).
+  - skills/mech-engineer/     — Copyright Evaporion Technologies, Inc.; no
+                                license text stated; its publisher's work,
+                                removable on request. See NOTICE.md.
+
+Portions of the Covered Works are adapted from MIT-licensed upstream projects
+(see NOTICE.md). Those upstream MIT grants are preserved and reproduced in
+NOTICE.md. Nothing in this license limits any right you independently hold in
+an upstream work under that work's own license obtained from its own source.
+
+If this license and a Bundled Work's own license conflict as to that Bundled
+Work, the Bundled Work's own license governs it.
+
+--------------------------------------------------------------------------------
+2. NONCOMMERCIAL LICENSE (free)
+--------------------------------------------------------------------------------
+
+For any Noncommercial Purpose, the Covered Works are licensed to you under the
+PolyForm Noncommercial License 1.0.0, reproduced in full in PART A below, and
+made a part of this license by reference, SUBJECT TO the Additional Terms in
+Section 4. "Noncommercial Purpose," "Use," and related terms have the meanings
+given in PART A.
+
+The notice required by the "Notices" section of PART A — the "Required Notice" —
+is the attribution line set out in Section 4.1.
+
+--------------------------------------------------------------------------------
+3. COMMERCIAL LICENSE (paid)
+--------------------------------------------------------------------------------
+
+Any Use of the Covered Works that is NOT a Noncommercial Purpose requires a
+separate, paid commercial license granted in writing by the copyright holder.
+Commercial Use includes, without limitation:
+
+  - Use by or on behalf of a for-profit entity in the course of its business;
+  - Use in, or to build, any product, service, or feature that you or your
+    organization sell, license, host for a fee, or otherwise monetize;
+  - Use intended for or directed toward commercial advantage; and
+  - Use of the Covered Works to train, fine-tune, or distill any machine-
+    learning model where the model is used commercially or reproduces or
+    substitutes for the Covered Works.
+
+Until you obtain a commercial license in writing, you have NO rights to the
+Covered Works for any commercial purpose. See COMMERCIAL-LICENSE.md for how to
+obtain one.
+
+--------------------------------------------------------------------------------
+4. ADDITIONAL TERMS (apply to BOTH the noncommercial and commercial tiers)
+--------------------------------------------------------------------------------
+
+4.1 Attribution (required). Every copy, distribution, public deployment, or
+    derivative work of the Covered Works, and any work or output substantially
+    created using the Covered Works, must display the following notice,
+    unmodified, in a reasonably visible place (for example: a README, an
+    "About" or credits screen, documentation, or the header of a generated
+    file):
+
+        Built with LastLaugh — Copyright (c) 2026 Zabhahs
+        https://github.com/Zabhahs/LastLaugh
+
+    This notice is the "Required Notice" referenced in Section 2.
+
+4.2 Provenance. You must not remove, obscure, alter, or falsify any copyright
+    notice, this LICENSE, NOTICE.md, or the attribution notice in Section 4.1,
+    in any copy or derivative you distribute or deploy.
+
+4.3 No repackaging. You may not redistribute the Covered Works, in whole or in
+    substantial part, as a standalone or competing skill, plugin, agent,
+    template, prompt pack, or dataset — whether or not renamed or reformatted —
+    without a written commercial license. Ordinary permitted Use under Section 2
+    is not "repackaging."
+
+4.4 Trademark. "LastLaugh" and any associated names and logos are trademarks of
+    the copyright holder. This license grants no trademark rights. You may use
+    the name "LastLaugh" only (a) to give the attribution required by Section
+    4.1 and (b) for truthful nominative reference (e.g., "compatible with
+    LastLaugh"). You may not name a fork or derivative "LastLaugh," nor use the
+    name in a way that suggests endorsement or official status, without written
+    permission.
+
+4.5 Order of precedence. In case of conflict, Sections 1, 3, 4, and 5 of this
+    license control over PART A with respect to the Covered Works. PART A
+    governs the scope of the free noncommercial grant.
+
+--------------------------------------------------------------------------------
+5. TERMINATION AND REMEDIES
+--------------------------------------------------------------------------------
+
+5.1 Cure. For a violation that is capable of cure, your licenses continue if you
+    come into full compliance, and take practical steps to correct past
+    violations, within 32 days of written notice (consistent with the
+    "Violations" section of PART A).
+
+5.2 Immediate termination. Licenses terminate immediately, without the cure
+    period, for: commercial Use without a commercial license; removal or
+    falsification of the attribution or notices required by Sections 4.1–4.2 in
+    distributed or deployed copies; or prohibited repackaging under Section 4.3.
+
+5.3 Reserved remedies. The copyright holder reserves all remedies available at
+    law and in equity, including injunctive and other equitable relief, actual
+    and, where available, statutory damages, an accounting of profits, and
+    recovery of reasonable attorneys' fees and costs, for unauthorized Use of
+    the Covered Works. These remedies are cumulative.
+
+5.4 Survival. Sections 4.1–4.4, 5, and 6 survive termination.
+
+5.5 Governing law and venue. This license is governed by the laws of
+    [YOUR STATE / COUNTRY], without regard to its conflict-of-laws rules, and
+    the parties submit to the exclusive jurisdiction of the courts located in
+    [YOUR COUNTY/CITY, STATE/COUNTRY] for any dispute arising under it.
+
+--------------------------------------------------------------------------------
+6. NO WARRANTY
+--------------------------------------------------------------------------------
+
+AS FAR AS THE LAW ALLOWS, THE COVERED WORKS COME "AS IS," WITHOUT ANY WARRANTY
+OR CONDITION, EXPRESS OR IMPLIED, INCLUDING WITHOUT LIMITATION THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. TO THE
+MAXIMUM EXTENT PERMITTED BY LAW, THE COPYRIGHT HOLDER WILL NOT BE LIABLE TO YOU
+FOR ANY DAMAGES ARISING OUT OF THIS LICENSE OR THE USE OR NATURE OF THE COVERED
+WORKS, UNDER ANY KIND OF LEGAL CLAIM.
+
+================================================================================
+PART A — PolyForm Noncommercial License 1.0.0
+================================================================================
+
+<https://polyformproject.org/licenses/noncommercial/1.0.0>
+
+## Acceptance
+
+In order to get any license under these terms, you must agree
+to them as both strict obligations and conditions to all
+your licenses.
+
+## Copyright License
+
+The licensor grants you a copyright license for the
+software to do everything you might do with the software
+that would otherwise infringe the licensor's copyright
+in it for any permitted purpose.  However, you may
+only distribute the software according to [Distribution
+License](#distribution-license) and make changes or new works
+based on the software according to [Changes and New Works
+License](#changes-and-new-works-license).
+
+## Distribution License
+
+The licensor grants you an additional copyright license
+to distribute copies of the software.  Your license
+to distribute covers distributing the software with
+changes and new works permitted by [Changes and New Works
+License](#changes-and-new-works-license).
+
+## Notices
+
+You must ensure that anyone who gets a copy of any part of
+the software from you also gets a copy of these terms or the
+URL for them above, as well as copies of any plain-text lines
+beginning with `Required Notice:` that the licensor provided
+with the software.  For example:
+
+> Required Notice: Copyright (c) 2026 Zabhahs (https://github.com/Zabhahs/LastLaugh)
+
+## Changes and New Works License
+
+The licensor grants you an additional copyright license to
+make changes and new works based on the software for any
+permitted purpose.
+
+## Patent License
+
+The licensor grants you a patent license for the software that
+covers patent claims the licensor can license, or becomes able
+to license, that you would infringe by using the software.
+
+## Noncommercial Purposes
+
+Any noncommercial purpose is a permitted purpose.
+
+## Personal Uses
+
+Personal use for research, experiment, and testing for
+the benefit of public knowledge, personal study, private
+entertainment, hobby projects, amateur pursuits, or religious
+observance, without any anticipated commercial application,
+is use for a permitted purpose.
+
+## Noncommercial Organizations
+
+Use by any charitable organization, educational institution,
+public research organization, public safety or health
+organization, environmental protection organization,
+or government institution is use for a permitted purpose
+regardless of the source of funding or obligations resulting
+from the funding.
+
+## Fair Use
+
+You may have "fair use" rights for the software under the
+law. These terms do not limit them.
+
+## No Other Rights
+
+These terms do not allow you to sublicense or transfer any of
+your licenses to anyone else, or prevent the licensor from
+granting licenses to anyone else.  These terms do not imply
+any other licenses.
+
+## Patent Defense
+
+If you make any written claim that the software infringes or
+contributes to infringement of any patent, your patent license
+for the software granted under these terms ends immediately. If
+your company makes such a claim, your patent license ends
+immediately for work on behalf of your company.
+
+## Violations
+
+The first time you are notified in writing that you have
+violated any of these terms, or done anything with the software
+not covered by your licenses, your licenses can nonetheless
+continue if you come into full compliance with these terms,
+and take practical steps to correct past violations, within
+32 days of receiving notice.  Otherwise, all your licenses
+end immediately.
+
+## No Liability
+
+***As far as the law allows, the software comes as is, without
+any warranty or condition, and the licensor will not be liable
+to you for any damages arising out of these terms or the use
+or nature of the software, under any kind of legal claim.***
+
+## Definitions
+
+The **licensor** is the individual or entity offering these
+terms, and the **software** is the software the licensor makes
+available under these terms.
+
+**You** refers to the individual or entity agreeing to these
+terms.
+
+**Your company** is any legal entity, sole proprietorship,
+or other kind of organization that you work for, plus all
+organizations that have control over, are under the control of,
+or are under common control with that organization.  **Control**
+means ownership of substantially all the assets of an entity,
+or the power to direct its management and policies by vote,
+contract, or otherwise.  Control can be direct or indirect.
+
+**Your licenses** are all the licenses granted to you for the
+software under these terms.
+
+**Use** means anything you do with the software requiring one
+of your licenses.
