@@ -1,6 +1,20 @@
 # Third-party notice
 
-This repository is licensed under the MIT License in `LICENSE`. The notice below covers the parts adapted from another project.
+This repository is **dual-licensed** — free for noncommercial use with attribution,
+paid for commercial use — under `LICENSE`, but only as to the **Covered Works**
+(the original material authored by Zabhahs; see `LICENSE` Section 1). The
+**Bundled Works** below are third-party material that is **not** licensed to you by
+Zabhahs and remains governed solely by its own license, reproduced here:
+
+- `skills/patent-attorney/` — Copyright neo.ai; "MIT License with Attribution Requirement".
+- `skills/mech-engineer/` — Copyright Evaporion Technologies, Inc.; no license text stated.
+
+Portions of the Covered Works are adapted from MIT-licensed upstream projects; those
+upstream MIT grants are preserved and reproduced below, as those licenses require.
+Nothing in `LICENSE` removes any right you independently hold in an upstream work
+obtained from its own source under its own license.
+
+The notice below covers the parts adapted from another project.
 
 `skills/seo/SKILL.md` is written for this repository. Its method draws on
 [SEO-GEO-AEO-Skill](https://github.com/SNLabat/SEO-GEO-AEO-Skill) (no licence stated) and
